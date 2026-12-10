@@ -1,0 +1,16 @@
+/* Five crafts, one city: five cards on one line, each a door to its own
+   deep-dive module. The jump switches the module on when it is off. */
+.l-it-crafts .im-head .im-lead{margin-top:1rem;max-width:66ch}
+.l-it-crafts .cr-row{position:absolute;left:6rem;right:6rem;top:20.6rem;bottom:10.6rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.l-it-crafts .cr-card{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.5rem 1.4rem 1.3rem;
+  border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  transition:border-color .2s}
+.l-it-crafts .cr-card:hover{border-color:var(--poppy)}
+.l-it-crafts .cr-card .c-ic{margin-bottom:.4rem}
+.l-it-crafts .cr-n{font-size:.7rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--poppy)}
+.l-it-crafts .cr-name{font-size:1.35rem;line-height:1.15;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-crafts .cr-meta{font-size:1rem;line-height:1.3;font-weight:var(--fw-light);color:var(--ink)}
+.l-it-crafts .cr-d{font-size:.86rem;line-height:1.45;color:var(--grey)}
+.l-it-crafts .cr-more{margin-top:auto;padding-top:.4rem;font-size:.75rem;font-weight:var(--fw-semi);color:var(--grey)}
+.l-it-crafts .cr-card:hover .cr-more{color:var(--poppy)}
+.l-it-crafts .cr-foot{position:absolute;left:6rem;right:6rem;bottom:5.4rem}

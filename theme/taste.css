@@ -1,0 +1,36 @@
+/* Taste layer (7 December 2026), from the design-taste-frontend skill, adapted to the deck.
+   build.py inlines this file only in a deck that uses one of its parts, so other decks do not change:
+   - moments: data-moment="words" or "lines" on a title or a statement (build.py splits the words or lines);
+   - diagrams: a .kd-box holding a .dg with data-diagram='{...}' (theme/vendor/diagram.js draws it).
+   Brand: flat colours, no gradient ground, no shadow; Red Poppy is the diagram's accent. */
+
+/* ---------- moment: the words light up one after the other ---------- */
+.slide.active [data-moment="words"] .mw{animation:mw-on .45s ease both;animation-delay:calc(var(--i) * 75ms + .35s)}
+@keyframes mw-on{from{color:#D6D5D2}}
+
+/* ---------- moment: each line rises out of its own mask ---------- */
+[data-moment="lines"] .ml{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+[data-moment="lines"] .ml>span{display:inline-block}
+.slide.active [data-moment="lines"] .ml>span{animation:ml-up .9s var(--ease-in) both;animation-delay:calc(var(--i) * 130ms + .15s)}
+@keyframes ml-up{from{transform:translateY(108%)}}
+
+@media (prefers-reduced-motion:reduce){
+  .slide.active [data-moment] .mw,.slide.active [data-moment] .ml>span{animation:none}
+}
+body.print-mode [data-moment] .mw,body.print-mode [data-moment] .ml>span{animation:none!important}
+
+/* ---------- diagrams: the kit's tokens mapped to the brand ---------- */
+.kd-box{position:relative}
+.kd-box .dg{--muted:var(--grey);--accent:var(--poppy);--accent-ink:#fff;--card:#fff;--bg:var(--panel);--font-mono:var(--font);
+  font-family:var(--font);position:absolute;left:0;top:0}
+/* brand: no gradient ground, no glow under the core (the light on the lines stays: it is the motion) */
+.slide .dg-halo{display:none}
+/* brand: no shadow, flat fills; nodes sit on the panel with a hairline */
+.kd-box .dg{--dg-shadow:none}
+.kd-box .dg .dg-node{border-color:var(--line)}
+.kd-box .dg .dg-node.is-ink{background:var(--ink);box-shadow:none}
+.slide .dg::after{content:none!important}
+/* the presenter drives the deck: no pause disc on a slide */
+.slide .dg-pause{display:none!important}
+/* the PDF: the still without the moving lights on the lines (a frozen comet reads as a smear on paper) */
+body.print-mode .dg :is(.dg-comet,.dg-glow,.dg-spark,.dg-spark-halo){display:none}

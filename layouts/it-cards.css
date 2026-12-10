@@ -1,0 +1,8 @@
+/* A list of offers: one row each, 3D icon, name, and what it does, between
+   hairlines. Reads like a menu, fills the slide without boxes. */
+.l-it-cards .im-head .im-lead{margin-top:1rem;max-width:62ch}
+.l-it-cards .oc-list{position:absolute;left:6rem;right:6rem;top:18.4rem;bottom:5rem;display:flex;flex-direction:column;justify-content:center}
+.l-it-cards .oc-row{display:grid;grid-template-columns:4.6rem 20rem 1fr;align-items:center;gap:1.6rem;padding:1rem 0;border-top:1px solid var(--line)}
+.l-it-cards .oc-row:last-child{border-bottom:1px solid var(--line)}
+.l-it-cards .oc-row b{font-size:1.45rem;line-height:1.15;font-weight:var(--fw-med);letter-spacing:var(--ls-tight);color:var(--ink)}
+.l-it-cards .oc-row p{font-size:1.05rem;line-height:1.45;font-weight:var(--fw-light);color:var(--ink)}

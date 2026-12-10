@@ -1,0 +1,94 @@
+{
+  "id": "demo",
+  "title": "Demo deck",
+  "output": "dist/demo.html",
+  "entity": "Innovative Tech",
+  "footer": "Devoteam Innovative Tech · Demo",
+  "client": null,
+  "people": [
+    "first-last",
+    "second-person"
+  ],
+  "vars": {
+    "date": "Demo",
+    "cover_title": "Demo<br><span class=\"gr\">Deck</span>",
+    "cover_kicker": "The deck system, on sample content",
+    "cover_sub": "Shared modules, the kit and the motion, with no client in it",
+    "cover_img": "assets/img/light-trail-dusk.jpg",
+    "cover_pos": "30% 50%",
+    "cover_says": "A demo of the deck system on shared, sample content.",
+    "cover_notes": "Use this deck to see the system work: arrows and space move, M opens the module selector, N the speaker notes, the PDF button prints.",
+    "closing_title": "Thank <span class=\"gr\">You</span>"
+  },
+  "chapters": [
+    {
+      "name": "Opening",
+      "modules": [
+        "kit/cover",
+        "base/team",
+        "core/agenda"
+      ]
+    },
+    {
+      "name": "Meet Devoteam",
+      "modules": [
+        "base/divider-meet",
+        "base/who",
+        "base/domains",
+        "base/red-hat-profile"
+      ]
+    },
+    {
+      "name": "What we do",
+      "modules": [
+        "base/divider-what",
+        "base/offers",
+        "base/service-map",
+        "base/managed-openshift"
+      ]
+    },
+    {
+      "name": "How we work",
+      "modules": [
+        "base/divider-how",
+        "base/moments",
+        "base/moment-1",
+        "base/moment-2",
+        "base/moment-3",
+        "base/moment-4",
+        "base/moment-5"
+      ]
+    },
+    {
+      "name": "Proof",
+      "modules": [
+        "core/crafts",
+        "core/case-example",
+        "core/references"
+      ]
+    },
+    {
+      "name": "Next step",
+      "modules": [
+        "base/next-step",
+        "kit/closing"
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Short",
+      "note": "The five moments as one overview slide",
+      "modules": [
+        "kit/cover",
+        "base/team",
+        "base/who",
+        "base/offers",
+        "base/moments",
+        "core/case-example",
+        "base/next-step",
+        "kit/closing"
+      ]
+    }
+  ]
+}

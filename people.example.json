@@ -1,0 +1,25 @@
+{
+  "_about": "Example of people.json, the Devoteam people who appear in your decks. Copy it to people.json (git never shares that file) and put your colleagues in it. One entry per person, used by the team slide (base/team) and the next-step slide (base/next-step) of every deck that lists them under \"people\". A deck can override any field for one meeting: {\"id\": \"first-last\", \"k\": \"Your account\"}. Fields: name, role, org, photo (assets/people/<id>.jpg, square, in colour; git never shares that folder), cut (true when the photo is a cut-out to sit on Light Grey), k (the small label on the card), line (one sentence, shown when the card is lit), for (three short points under 'Your contact for'), email, phone. Without a photo the card shows the initials; an empty email or phone shows a TODO on the next step.",
+  "first-last": {
+    "name": "First Last",
+    "role": "Director",
+    "org": "Devoteam Innovative Tech",
+    "photo": "",
+    "k": "Your sponsor",
+    "line": "One sentence on what this person does for the client.",
+    "for": ["What to call them for", "A second reason", "A third reason"],
+    "email": "",
+    "phone": ""
+  },
+  "second-person": {
+    "name": "Second Person",
+    "role": "Tribe Leader Cloud Native Platform",
+    "org": "Devoteam Innovative Tech",
+    "photo": "",
+    "k": "Delivery",
+    "line": "One sentence on what this person does for the client.",
+    "for": ["OpenShift and platform engineering", "Technical sessions and solution design", "Our Cloud Native Platform tribe"],
+    "email": "",
+    "phone": ""
+  }
+}

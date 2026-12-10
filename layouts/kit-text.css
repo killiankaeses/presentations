@@ -1,0 +1,19 @@
+/* Kit · text. The head, then the words on the left and a photograph on the
+   right at the height of the body. Paragraphs in Light, points with Red Poppy
+   dots, and an optional closing line (c-stmt) at the foot of the column.
+   Without a photograph (class "wide" on the section) the words run in two
+   columns across the slide. */
+.l-kit-text .kx-row{flex-direction:row;gap:4rem}
+.l-kit-text .kx-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.5rem;max-width:50rem}
+.l-kit-text .kx-copy>p:not(.c-stmt){font-size:1.35rem;line-height:1.5;font-weight:var(--fw-light);color:var(--ink)}
+.l-kit-text .kx-copy>p b{font-weight:var(--fw-med)}
+.l-kit-text .kx-copy .c-dots{gap:.8rem}
+.l-kit-text .kx-copy .c-dots li{font-size:1.22rem;line-height:1.45;font-weight:var(--fw-light)}
+.l-kit-text .kx-copy .c-dots li b{font-weight:var(--fw-med)}
+.l-kit-text .kx-copy .c-stmt{margin-top:.8rem}
+.l-kit-text .kx-img{flex:none;width:34rem;border-radius:var(--radius-lg);overflow:hidden;background:var(--lgrey)}
+.l-kit-text .kx-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+/* no photograph: two columns of words */
+.l-kit-text.wide .kx-img{display:none}
+.l-kit-text.wide .kx-copy{max-width:none;display:block;columns:2;column-gap:4rem}
+.l-kit-text.wide .kx-copy>*{break-inside:avoid;margin-bottom:1.5rem}

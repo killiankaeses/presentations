@@ -1,0 +1,15 @@
+/* An engagement in steps: five cards on one line, the first one marked as
+   where you start; the question to ask closes the slide. */
+.l-it-steps .im-head .im-lead{margin-top:1rem;max-width:62ch}
+.l-it-steps .es-row{position:absolute;left:6rem;right:6rem;top:18.6rem;height:19.6rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.l-it-steps .es-s{position:relative;display:flex;flex-direction:column;gap:.6rem;padding:1.5rem 1.4rem;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.l-it-steps .es-s.first{border:2px solid var(--poppy)}
+.l-it-steps .es-here{position:absolute;left:1.2rem;top:-.75rem;padding:.25rem .7rem;border-radius:999px;background:var(--poppy);color:#fff;
+  font-size:.65rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;line-height:1}
+.l-it-steps .es-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem}
+.l-it-steps .es-dur{font-size:.72rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--poppy)}
+.l-it-steps .es-s b{font-size:1.25rem;line-height:1.2;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-steps .es-s p{font-size:.92rem;line-height:1.45;color:var(--ink)}
+.l-it-steps .es-note{position:absolute;left:6rem;right:6rem;top:39.4rem;font-size:1rem;color:var(--grey)}
+.l-it-steps .es-q{position:absolute;left:6rem;right:6rem;top:42.6rem}
+.l-it-steps .es-q .c-stmt{font-size:1.6rem}

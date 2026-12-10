@@ -1,0 +1,63 @@
+/* Moment 4: knowledge stays with you. Left, the four ways it transfers as
+   larger tiles with 3D icons, the everyday mechanisms as one quiet line;
+   right, where it lands as a calm stack of three in the client's own systems. */
+.l-im-knowledge .im-head .im-lead{margin-top:.8rem;max-width:60ch}
+.l-im-knowledge .kn-flow{position:absolute;left:6rem;right:6rem;top:16.8rem;bottom:9.6rem;display:grid;grid-template-columns:1.35fr auto 1fr;gap:1.6rem;align-items:center}
+.l-im-knowledge .kn-h{font-size:.7rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey);margin-bottom:.8rem}
+.l-im-knowledge .kn-h.own{color:var(--poppy)}
+.l-im-knowledge .kn-mech{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.l-im-knowledge .kn-m{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.2rem;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+.l-im-knowledge .kn-ic,.l-im-knowledge .kn-sic{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);
+  display:flex;align-items:center;justify-content:center}
+.l-im-knowledge .kn-ic svg,.l-im-knowledge .kn-sic svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.l-im-knowledge .kn-m .kn-ic{width:4.8rem;height:4.8rem}
+.l-im-knowledge .kn-m .kn-ic:has(img){border:none;box-shadow:0 4px 14px rgba(60,60,58,.10)}
+.l-im-knowledge .kn-ic img{width:100%;height:100%;border-radius:50%}
+.l-im-knowledge .kn-mt{display:flex;flex-direction:column;gap:.25rem}
+.l-im-knowledge .kn-m b{font-size:1.1rem;line-height:1.25;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-knowledge .kn-mt span{font-size:.88rem;line-height:1.35;color:var(--ink)}
+.l-im-knowledge .kn-also{margin-top:1.1rem;font-size:.95rem;line-height:1.45;font-weight:var(--fw-light);color:var(--ink)}
+.l-im-knowledge .kn-also b{font-weight:var(--fw-med)}
+.l-im-knowledge .kn-lh{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+.l-im-knowledge .kn-lh .kn-h{margin:0}
+.l-im-knowledge .kn-big{width:4.4rem;height:4.4rem;border-radius:50%;box-shadow:0 4px 14px rgba(60,60,58,.10);flex:none}
+.l-im-knowledge .kn-big img{width:100%;height:100%;border-radius:50%}
+.l-im-knowledge .kn-arrow{font-size:2rem;color:var(--poppy-l)}
+.l-im-knowledge .kn-sys{display:flex;align-items:center;gap:1rem;padding:1.15rem 1.2rem;margin-bottom:.7rem;border-radius:var(--radius);border:1px solid var(--poppy-ll)}
+.l-im-knowledge .kn-sic{border-color:var(--poppy);color:var(--poppy)}
+.l-im-knowledge .kn-sys>span:last-child{font-size:.85rem;color:var(--ink);line-height:1.4}
+.l-im-knowledge .kn-sys b{display:block;font-size:1.1rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-knowledge .kn-foot{position:absolute;left:6rem;right:6rem;bottom:4.4rem;padding-top:1rem;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:.35rem;font-size:1rem;font-weight:var(--fw-light);color:var(--ink)}
+.l-im-knowledge .kn-foot b{font-weight:var(--fw-med);color:var(--poppy)}
+.l-im-knowledge .kn-c{font-size:.9rem}
+.l-im-knowledge .kn-c b{color:var(--ink)}
+.l-im-knowledge .kn-m .kn-ic svg{width:1.8rem;height:1.8rem}
+
+/* Where it lands: 3D icons, same family as the mechanism tiles */
+.l-im-knowledge .kn-s3d{flex:none;width:3.6rem;height:3.6rem;border-radius:50%;box-shadow:0 4px 12px rgba(60,60,58,.10)}
+.l-im-knowledge .kn-s3d img{width:100%;height:100%;border-radius:50%;display:block}
+.l-im-knowledge .kn-sys{padding:.95rem 1.2rem}
+
+/* Where it lands, drawn as the client's boundary: one block in the the client colour
+   around the three systems, labelled on its edge, so it reads as "inside
+   the client" at a glance. The colour carries its word label (the client environment),
+   as every use of --cli does. The cards inside go neutral so the boundary is
+   the only line in their colour. */
+.l-im-knowledge .kn-land{position:relative;padding:1.9rem 1.5rem 1.1rem;border:2px solid var(--cli);border-radius:var(--radius-lg);
+  background:var(--cli-soft)}
+.l-im-knowledge .kn-zone{position:absolute;top:-.68rem;left:1.4rem;padding:.3rem .8rem;border-radius:999px;
+  background:var(--cli);color:#fff;font-size:.7rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;line-height:1}
+.l-im-knowledge .kn-land .kn-sys{border-color:var(--line);background:#fff}
+.l-im-knowledge .kn-land .kn-sys:last-child{margin-bottom:0}
+.l-im-knowledge .kn-land .kn-h.own{color:var(--cli-text)}
+
+/* an extra offer on top of the regular rhythm */
+.l-im-knowledge .kn-extra{margin-top:.7rem;padding:.55rem .9rem;border-left:3px solid var(--poppy);background:#FFF1F3;border-radius:0 .5rem .5rem 0;font-size:.85rem;color:var(--ink)}
+.l-im-knowledge .kn-extra b{font-weight:var(--fw-med);color:var(--poppy)}
+
+/* the everyday ways of working, as four small blocks */
+.l-im-knowledge .kn-day{display:grid;grid-template-columns:auto repeat(4,1fr);gap:.6rem;align-items:stretch;margin-top:.9rem}
+.l-im-knowledge .kn-dl{align-self:center;font-size:.7rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey);padding-right:.4rem}
+.l-im-knowledge .kn-chip{display:flex;align-items:center;gap:.5rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:.82rem;font-weight:var(--fw-med);color:var(--ink);line-height:1.2}
+.l-im-knowledge .kn-chip svg{flex:none;width:1.1rem;height:1.1rem;fill:none;stroke:var(--poppy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

@@ -1,0 +1,102 @@
+/* ============================================================
+   MODULAR DECK. Loads after brand-2026.css.
+
+   What the modular build adds on top of the the client template:
+   - the entity lock-up next to the Devoteam logo
+   - modules switched off in the selector (never shown, never printed)
+   - the module selector itself (M), a drawer on the left of the stage
+   - the toast that says when a jump adds a module to the deck
+   The selector is a tool for the presenter, not slide content, so it is
+   sized in px and does not scale with the stage.
+   ============================================================ */
+
+/* ---------- entity lock-up: "devoteam" with the entity name under the word mark ----------
+   The name sits under the word mark, not under the brandmark, as in the
+   Innovative Tech decks. --h is the logo height; the offset and the type
+   size follow it, so the cover and the content slides keep one proportion. */
+.s-logos-tr .l-dev-wrap{--h:2rem;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--h) * .06)}
+.s-logos-tr .l-dev-wrap .l-dev{height:var(--h)}
+.s-logos-tr .l-ent{padding-left:calc(var(--h) * 449.1 / 132.5 * .372);font-size:calc(var(--h) * .3);line-height:1;
+  font-weight:var(--fw-light);letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.l-im-cover .s-logos-tr .l-dev-wrap,.l-im-closing .s-logos-tr .l-dev-wrap{--h:2.8rem}
+.l-im-cover .s-logos-tr .l-dev-wrap .l-dev,.l-im-closing .s-logos-tr .l-dev-wrap .l-dev{height:var(--h)}
+
+/* ---------- a deck without a client: no client bar in the duo ---------- */
+body.no-client .duo .c{display:none}
+
+/* ---------- modules switched off ---------- */
+.slide.mod-off{display:none!important}
+body.print-mode .slide.mod-off{display:none!important}
+
+/* ---------- the TODO marker inside a slide also reads in print ---------- */
+body.print-mode .todo{outline:2px solid #E8C96A}
+
+/* ---------- nav bar: the modules button ---------- */
+#bar .bbtn.on{background:var(--poppy-tint);color:var(--poppy)}
+
+/* ============================================================
+   THE SELECTOR
+   ============================================================ */
+#modsel{position:fixed;left:0;top:0;bottom:0;width:440px;max-width:92vw;z-index:60;display:flex;flex-direction:column;
+  background:#fff;border-right:1px solid var(--line);box-shadow:0 0 40px rgba(60,60,58,.14);
+  font-family:var(--font);font-size:14px;color:var(--ink);
+  transform:translateX(-102%);transition:transform .32s var(--ease);visibility:hidden}
+body.sel-open #modsel{transform:none;visibility:visible}
+body.sel-open #bar{left:calc(50% + 220px)}
+#modsel button{font:inherit;color:inherit;cursor:pointer}
+
+.ms-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 12px}
+.ms-title{font-size:22px;font-weight:var(--fw-light);letter-spacing:-.01em;line-height:1.15}
+.ms-title b{font-weight:var(--fw-med);color:var(--poppy)}
+.ms-deck{display:block;margin-top:4px;font-size:12px;font-weight:var(--fw-med);color:var(--grey)}
+.ms-x{flex:none;width:30px;height:30px;border-radius:50%;border:none;background:var(--lgrey);font-size:18px;line-height:1}
+.ms-x:hover{background:var(--poppy-tint);color:var(--poppy)}
+
+.ms-sum{margin:0 22px;padding:10px 14px;border-radius:12px;background:var(--lgrey);font-size:13px;color:var(--ink)}
+.ms-sum b{font-weight:var(--fw-semi)}
+.ms-sum .ms-warn{display:block;margin-top:4px;color:#8A6100;font-size:12px}
+.ms-sum .ms-warn:empty{display:none}
+
+.ms-presets{padding:14px 22px 4px}
+.ms-pl{display:block;margin-bottom:8px;font-size:11px;font-weight:var(--fw-semi);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.ms-pp{display:flex;flex-wrap:wrap;gap:6px}
+.ms-preset{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:var(--fw-med)}
+.ms-preset:hover{border-color:var(--poppy);color:var(--poppy)}
+.ms-preset.on{border-color:var(--poppy);background:var(--poppy);color:#fff}
+
+.ms-tools{display:flex;gap:6px;padding:10px 22px 12px;border-bottom:1px solid var(--line)}
+.ms-tool{border:none;background:none;padding:4px 8px;border-radius:8px;font-size:12.5px;font-weight:var(--fw-semi);color:var(--grey)}
+.ms-tool:hover{background:var(--lgrey);color:var(--ink)}
+
+.ms-list{flex:1;overflow-y:auto;list-style:none;margin:0;padding:6px 10px 16px}
+.ms-ch{margin:14px 12px 6px;font-size:11px;font-weight:var(--fw-semi);letter-spacing:.06em;text-transform:uppercase;color:var(--poppy)}
+.ms-ch:first-child{margin-top:6px}
+.ms-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;border:1px solid transparent;background:#fff;user-select:none}
+.ms-row:hover{background:#FAFAF9;border-color:var(--line)}
+.ms-row.cur{border-color:var(--poppy-l);background:var(--poppy-bg)}
+.ms-row.drag{opacity:.4}
+.ms-row.over{box-shadow:inset 0 2px 0 var(--poppy)}
+.ms-grip{flex:none;width:14px;color:#BDBDB8;cursor:grab;font-size:13px;letter-spacing:-2px;line-height:1}
+.ms-row input{flex:none;width:16px;height:16px;margin:0;accent-color:var(--poppy);cursor:pointer}
+.ms-n{flex:none;width:22px;font-size:12px;font-weight:var(--fw-semi);color:var(--grey);font-variant-numeric:tabular-nums;text-align:right}
+.ms-name{flex:1;min-width:0;border:none;background:none;padding:0;text-align:left;font-size:13.5px;font-weight:var(--fw-med);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-name:hover{color:var(--poppy)}
+.ms-row.off .ms-name,.ms-row.off .ms-n{color:#B4B3AF}
+.ms-tag{flex:none;padding:1px 6px;border-radius:5px;background:#FFF3CD;color:#8A6100;border:1px solid #E8C96A;
+  font-size:10px;font-weight:var(--fw-bold);letter-spacing:.04em}
+.ms-min{flex:none;width:30px;text-align:right;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+.ms-mv{flex:none;width:22px;height:22px;border:none;border-radius:6px;background:none;color:#B4B3AF;font-size:13px;line-height:1;padding:0}
+.ms-mv:hover{background:var(--lgrey);color:var(--ink)}
+
+.ms-foot{padding:12px 22px 16px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.5;color:var(--grey)}
+.ms-foot kbd{display:inline-block;padding:0 5px;border:1px solid var(--line);border-radius:4px;font:inherit;font-weight:var(--fw-semi);color:var(--ink)}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-12px);z-index:70;padding:10px 16px;border-radius:999px;
+  background:var(--ink);color:#fff;font-family:var(--font);font-size:13px;font-weight:var(--fw-med);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media print{#modsel,#toast{display:none!important}}
+body.print-mode #modsel,body.print-mode #toast{display:none!important}

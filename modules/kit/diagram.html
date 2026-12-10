@@ -1,0 +1,38 @@
+<!-- Kit · diagram (taste layer, 7 December 2026). How a platform or a flow works, drawn as nodes and
+     lines with a light that runs along them (one calm cycle of 4 s, only while the slide is on; the PDF
+     shows the still). Words on the left, the diagram on the right.
+     The spec is JSON in data-diagram='{...}' (no apostrophe in a label: it ends the attribute).
+     Layouts: "lanes" (one input, a core, two to four parallel lanes, optional output), "hub" (a centre
+     and three to eight spokes), "fanin", "bowtie", "ring", "timeline", "tree". Formats and examples:
+     ~/.claude/skills/design-taste-frontend/assets/diagrams/presets.json and references/diagrams.md.
+     Icons: real product marks in colour, fetched once with tools/taste.py icons <names> into
+     assets/icons/ and named here as "assets/icons/<name>.svg"; ui-<glyph>.svg for a plain glyph.
+     Never a drawn look-alike of a logo. Rewrite, then remove data-sample. -->
+<section class="slide" data-name="Diagram" data-layout="kit-diagram" data-min="2" data-says="How it works: one push goes through the platform and lands in three places at once." data-sample>
+<div class="kt-page">
+<div class="im-head">
+  <div class="im-eyebrow rise" style="--d:0s">How it works</div>
+  <h1 class="im-title rise" style="--d:.08s">One Push, <span class="gr">Three Environments</span></h1>
+</div>
+<div class="kt-body kd-row">
+  <div class="kd-copy rise" style="--d:.2s">
+    <p>One or two sentences on what the diagram shows, in the order the light runs.</p>
+    <ul class="c-dots">
+      <li><b>The input.</b> Where the work starts.</li>
+      <li><b>The core.</b> What does the work.</li>
+      <li><b>The lanes.</b> Where it lands.</li>
+    </ul>
+  </div>
+  <div class="kd-box fade" style="--d:.15s">
+    <div class="dg" role="img" aria-label="A push to GitLab is built on OpenShift and deployed by Argo CD to three environments." data-diagram='{"layout":"lanes","curve":"curve","ground":"none","motion":{"cycle":4},
+      "input":{"label":"git push","icon":"assets/icons/gitlab.svg","meta":"main"},
+      "core":{"label":"OpenShift","icon":"assets/icons/openshift.svg"},
+      "lanes":[{"label":"Development","icon":"assets/icons/argo.svg","done":true},
+               {"label":"Acceptance","icon":"assets/icons/argo.svg","done":true},
+               {"label":"Production","icon":"assets/icons/argo.svg","done":true}]}'></div>
+  </div>
+</div>
+</div>
+
+<aside class="s-notes" hidden><p>About 2 minutes. Follow the light with your words: where it starts, what does the work, where it lands.</p></aside>
+</section>

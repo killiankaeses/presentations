@@ -1,0 +1,30 @@
+/* Dividers: words on white at the left, the illustration on the right 62%
+   with a soft left edge (a mask, not a grey wash). The Inspiration divider
+   uses the coded node field instead of an image. */
+.l-im-divider .dv-copy{position:absolute;left:6rem;top:0;bottom:0;width:40rem;display:flex;flex-direction:column;
+  justify-content:center;z-index:2}
+.l-im-divider .duo{margin-bottom:2.4rem}
+.l-im-divider .dv-num{font-size:.9rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);color:var(--poppy);
+  margin-bottom:1.2rem;font-variant-numeric:tabular-nums}
+.l-im-divider .dv-h{font-size:5.4rem;line-height:1.04;letter-spacing:var(--ls-tight);font-weight:var(--fw-light);color:var(--ink)}
+.l-im-divider .dv-h .gr{font-weight:var(--fw-med);color:var(--poppy)}
+.l-im-divider .dv-sub{margin-top:1.6rem;font-size:1.2rem;font-weight:var(--fw-light);color:var(--ink);max-width:28ch}
+.l-im-divider .dv-img{position:absolute;left:40%;right:0;top:0;bottom:0;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8rem);mask-image:linear-gradient(90deg,transparent 0,#000 8rem)}
+.l-im-divider .dv-img img{width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.l-im-divider .s-foot{display:none}
+.l-im-divider.insp .dv-img img{object-position:100% 50%}
+
+/* A photograph under the logos: it also fades to white at the top, so the
+   logos stay legible on a dark image. */
+.l-im-divider .dv-img.top-fade{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8rem),linear-gradient(180deg,transparent 0,transparent 4.5rem,#000 12rem);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 8rem),linear-gradient(180deg,transparent 0,transparent 4.5rem,#000 12rem);mask-composite:intersect}
+.l-im-divider .dv-img.top-fade img{object-position:var(--pos,50% 50%)}
+
+/* the PDF: white overlays instead of the masks (see the print notes in base.css) */
+body.print-mode .l-im-divider .dv-img{-webkit-mask-image:none;mask-image:none}
+body.print-mode .l-im-divider .dv-img::after{content:"";position:absolute;inset:-2px;z-index:1;
+  background:linear-gradient(90deg,#fff 0,rgba(255,255,255,0) 8rem)}
+body.print-mode .l-im-divider .dv-img.top-fade::after{
+  background:linear-gradient(90deg,#fff 0,rgba(255,255,255,0) 8rem),linear-gradient(180deg,#fff 0,#fff 4.5rem,rgba(255,255,255,0) 12rem)}

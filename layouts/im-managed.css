@@ -1,0 +1,80 @@
+/* Managed OpenShift (Red Hat deck). Left, the lifecycle ring: a Light Grey
+   track, a Red Poppy arc that draws in from the top, four numbered phases
+   (Red Poppy circles hold the numbers) and a dot that keeps going round, for
+   always on. In the middle, the OpenShift icon, managed by Devoteam, or the
+   meaning of the lit phase. Right, what we run (hairline tiles, Red Hat products with a
+   red dot), what customers get (3D icons) and where it runs. A lit phase
+   fills its circle and lights its services; the others step back in grey
+   (colour, not opacity). The PDF shows the ring at rest. */
+.l-im-managed .mo-stage{position:absolute;left:6rem;right:6rem;top:15.4rem;bottom:4.6rem}
+.l-im-managed .mo-ring{position:absolute;left:2rem;top:0;width:34rem;height:34rem;cursor:pointer}
+.l-im-managed .mo-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.l-im-managed .mo-track{fill:none;stroke:var(--lgrey);stroke-width:14}
+.l-im-managed .mo-arc{fill:none;stroke:var(--poppy);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:0;
+  transform:rotate(-90deg);transform-origin:320px 320px}
+.l-im-managed .mo-orbit{transform-origin:320px 320px}
+.l-im-managed .mo-orbit circle{fill:var(--poppy)}
+.l-im-managed .mo-node{cursor:pointer}
+.l-im-managed .mo-node circle{fill:#fff;stroke:var(--poppy);stroke-width:2.5;transition:fill .3s ease}
+.l-im-managed .mo-node text{font-family:var(--font);font-size:22px;font-weight:600;text-anchor:middle;fill:var(--poppy);transition:fill .3s ease}
+.l-im-managed .mo-node.on circle{fill:var(--poppy)}
+.l-im-managed .mo-node.on text{fill:#fff}
+.l-im-managed .mo-lab{position:absolute;font-size:1rem;line-height:1.25;font-weight:var(--fw-med);color:var(--ink);white-space:nowrap;
+  transition:color .3s ease}
+.l-im-managed .mo-lab.l1{left:50%;top:1rem;transform:translateX(-50%)}
+.l-im-managed .mo-lab.l2{left:30.6rem;top:50%;transform:translateY(-50%);white-space:normal;width:6rem}
+.l-im-managed .mo-lab.l3{left:50%;top:31.4rem;transform:translateX(-50%)}
+.l-im-managed .mo-lab.l4{right:30.6rem;top:50%;transform:translateY(-50%);text-align:right}
+.l-im-managed .mo-lab.on{color:var(--poppy);font-weight:var(--fw-semi)}
+.l-im-managed .mo-mid{position:absolute;left:50%;top:50%;width:16.5rem;height:12rem;transform:translate(-50%,-50%);text-align:center}
+.l-im-managed .mo-m0,.l-im-managed .mo-m{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5rem;transition:opacity .35s ease}
+.l-im-managed .mo-m0 .mo-logo{display:block;width:6.6rem;height:auto;margin:.5rem 0}
+.l-im-managed .mo-m0 span:last-child{font-size:.9rem;line-height:1.35;color:var(--grey)}
+.l-im-managed .mo-m{opacity:0}
+.l-im-managed .mo-m span:last-child{font-size:1.1rem;line-height:1.4;font-weight:var(--fw-light);color:var(--ink);text-wrap:balance}
+.l-im-managed .mo-stage[data-cur] .mo-m0{opacity:0}
+.l-im-managed .mo-m.on{opacity:1}
+
+/* right: what we run, what you get, where it runs */
+.l-im-managed .mo-right{position:absolute;left:40rem;right:0;top:0;bottom:0;display:flex;flex-direction:column}
+.l-im-managed .mo-right>.c-k{margin-bottom:.5rem}
+.l-im-managed .mo-run{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1.4rem}
+.l-im-managed .mo-t{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;padding:.75rem 1rem;border:1px solid var(--line);
+  border-radius:var(--radius);background:#fff;transition:border-color .3s ease}
+.l-im-managed .mo-t b{font-size:1rem;line-height:1.25;font-weight:var(--fw-semi);color:var(--ink);transition:color .3s ease}
+.l-im-managed .mo-t>span{font-size:.85rem;line-height:1.35;color:var(--ink);transition:color .3s ease}
+.l-im-managed .mo-rh{margin-top:.35rem;display:flex;flex-wrap:wrap;gap:.3rem}
+.l-im-managed .rh-t{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .5rem;border:1px solid var(--line);border-radius:var(--radius-s);
+  background:#fff;font-size:.68rem;font-weight:var(--fw-semi);line-height:1.2;color:var(--ink);white-space:nowrap;transition:color .3s ease}
+.l-im-managed .rh-t::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:#EE0000;flex:none}
+.l-im-managed .mo-t.on{border-color:var(--poppy)}
+.l-im-managed .mo-stage[data-cur] .mo-t:not(.on) b,
+.l-im-managed .mo-stage[data-cur] .mo-t:not(.on)>span,
+.l-im-managed .mo-stage[data-cur] .mo-t:not(.on) .rh-t{color:var(--grey-l)}
+.l-im-managed .mo-stage[data-cur] .mo-t:not(.on) .rh-t::before{background:var(--grey-l)}
+.l-im-managed .mo-get{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:1.2rem}
+.l-im-managed .mo-b{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+.l-im-managed .mo-b .c-ic{width:2.6rem;height:2.6rem;margin-bottom:.25rem}
+.l-im-managed .mo-b b{font-size:1rem;line-height:1.25;font-weight:var(--fw-semi);color:var(--ink)}
+.l-im-managed .mo-b span:last-child{font-size:.85rem;line-height:1.35;color:var(--grey)}
+.l-im-managed .mo-any{margin-top:auto;display:flex;align-items:center;gap:1rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.l-im-managed .mo-step{position:absolute;width:0;height:0;overflow:hidden}
+
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-im-managed .mo-arc{animation:mo-draw 1.4s var(--ease-draw) .3s both}
+  .slide.active.l-im-managed .mo-node{animation:mo-pop .45s var(--ease-in) both;animation-delay:calc(.7s + var(--i) * .25s);
+    transform-box:fill-box;transform-origin:center}
+  .slide.active.l-im-managed .mo-orbit{animation:im-fade .4s ease 1.8s both,mo-spin 9s linear 1.8s infinite}
+}
+@keyframes mo-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mo-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes mo-spin{to{transform:rotate(360deg)}}
+
+/* the PDF: the ring at rest. The phase texts stay hidden, and the print
+   reset (transform:none) must not move the centre, the labels or the arc. */
+body.print-mode .l-im-managed .mo-m{display:none}
+body.print-mode .l-im-managed .mo-mid{transform:translate(-50%,-50%)!important}
+body.print-mode .l-im-managed .mo-lab.l1,body.print-mode .l-im-managed .mo-lab.l3{transform:translateX(-50%)!important}
+body.print-mode .l-im-managed .mo-lab.l2,body.print-mode .l-im-managed .mo-lab.l4{transform:translateY(-50%)!important}
+body.print-mode .l-im-managed .mo-arc{transform:rotate(-90deg)!important}

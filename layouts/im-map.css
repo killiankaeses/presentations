@@ -1,0 +1,53 @@
+/* Service map (Red Hat deck). Five stages as a staircase that climbs to the
+   right: Light Grey steps, each one 2rem taller than the last, with the
+   stage, its services and its Red Hat products (red dot) at the top and the
+   stage number large and white at the foot. The steps grow in from the
+   bottom, one after the other (the resting state is the end state). A lit
+   stage turns white with a Red Poppy edge, the others step back in grey
+   (colour, not opacity, so the PDF keeps them), and its line from the notes
+   replaces the lead. */
+.l-im-map .sm-stage{position:absolute;left:6rem;right:6rem;top:15.8rem;bottom:4.6rem}
+.l-im-map .sm-col{position:absolute;bottom:0;left:calc(var(--i) * 17rem);width:16rem;height:calc(25.6rem + var(--i) * 2rem);
+  background:var(--lgrey);border:1.5px solid transparent;border-radius:var(--radius);overflow:hidden;cursor:pointer;
+  transform-origin:50% 100%;transition:background-color .3s ease,border-color .3s ease}
+.l-im-map .sm-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;padding:1.4rem 1.3rem 0}
+.l-im-map .sm-in .c-num{width:2.4rem;height:2.4rem;font-size:.95rem;margin-bottom:.35rem;transition:background-color .3s ease}
+.l-im-map .sm-in b{font-size:1.22rem;line-height:1.2;font-weight:var(--fw-semi);color:var(--ink);transition:color .3s ease}
+.l-im-map .sm-in ul{list-style:none;margin-top:.4rem;display:flex;flex-direction:column;gap:.45rem}
+.l-im-map .sm-in li{position:relative;padding-left:1.2rem;font-size:.9rem;line-height:1.35;color:var(--ink);transition:color .3s ease}
+.l-im-map .sm-in li::before{content:"";position:absolute;left:0;top:.62em;width:.7rem;height:2px;background:var(--poppy)}
+.l-im-map .sm-rh{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.3rem}
+.l-im-map .rh-t{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .5rem;border:1px solid var(--line);border-radius:var(--radius-s);
+  background:#fff;font-size:.68rem;font-weight:var(--fw-semi);line-height:1.2;color:var(--ink);white-space:nowrap;transition:color .3s ease}
+.l-im-map .rh-t::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:#EE0000;flex:none}
+.l-im-map .sm-big{position:absolute;right:1.1rem;bottom:.4rem;font-size:5.4rem;line-height:1;letter-spacing:-.03em;font-weight:var(--fw-light);
+  color:#fff;transition:color .3s ease}
+
+/* one stage lit */
+.l-im-map .sm-col.on{background:#fff;border-color:var(--poppy)}
+.l-im-map .sm-col.on .sm-big{color:var(--poppy-l)}
+.l-im-map .sm-stage[data-cur] .sm-col:not(.on) .sm-in b,
+.l-im-map .sm-stage[data-cur] .sm-col:not(.on) .sm-in li,
+.l-im-map .sm-stage[data-cur] .sm-col:not(.on) .rh-t{color:var(--grey-l)}
+.l-im-map .sm-stage[data-cur] .sm-col:not(.on) .c-num,
+.l-im-map .sm-stage[data-cur] .sm-col:not(.on) li::before,
+.l-im-map .sm-stage[data-cur] .sm-col:not(.on) .rh-t::before{background:var(--grey-l)}
+
+/* the lead, and in its place the line of the lit stage */
+.l-im-map .sm-lead{position:relative}
+.l-im-map .sm-lead .im-lead{max-width:62ch;text-wrap:balance;transition:opacity .35s ease}
+.l-im-map .sm-l{position:absolute;left:0;top:0;opacity:0}
+.l-im-map .sm-lead[data-cur] .sm-l0{opacity:0}
+.l-im-map .sm-lead[data-cur="1"] .sm-l[data-st="1"],.l-im-map .sm-lead[data-cur="2"] .sm-l[data-st="2"],
+.l-im-map .sm-lead[data-cur="3"] .sm-l[data-st="3"],.l-im-map .sm-lead[data-cur="4"] .sm-l[data-st="4"],
+.l-im-map .sm-lead[data-cur="5"] .sm-l[data-st="5"]{opacity:1}
+.l-im-map .sm-step{position:absolute;width:0;height:0;overflow:hidden}
+
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-im-map .sm-col{animation:sm-grow .7s var(--ease-in) both;animation-delay:calc(.25s + var(--i) * .12s)}
+  .slide.active.l-im-map .sm-in{animation:im-fade .5s ease both;animation-delay:calc(.65s + var(--i) * .12s)}
+}
+@keyframes sm-grow{from{transform:scaleY(.25);opacity:0}to{transform:none;opacity:1}}
+
+/* the PDF: the overview lead only; the stage leads sit on it, hidden */
+body.print-mode .l-im-map .sm-l{display:none}

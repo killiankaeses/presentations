@@ -1,0 +1,20 @@
+/* A managed service: what we run for you as six hairline tiles on the left,
+   what you get on the right, and the path in four steps along the bottom. */
+.l-it-managed .im-head .im-lead{margin-top:1rem;max-width:60ch}
+.l-it-managed .mg-body{position:absolute;left:6rem;right:6rem;top:18.4rem;height:23rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2.4rem}
+.l-it-managed .mg-run{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr;gap:.8rem}
+.l-it-managed .mg-run .c-k{grid-column:1 / -1}
+.l-it-managed .mg-t{display:flex;flex-direction:column;justify-content:center;gap:.35rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--radius)}
+.l-it-managed .mg-t b{font-size:1.1rem;line-height:1.2;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-managed .mg-t span{font-size:.86rem;line-height:1.4;color:var(--ink)}
+.l-it-managed .mg-get{display:flex;flex-direction:column;gap:.75rem;padding-left:2.4rem;border-left:1px solid var(--line)}
+.l-it-managed .mg-b{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:center}
+.l-it-managed .mg-b .c-ic{grid-row:1 / span 2}
+.l-it-managed .mg-b b{font-size:1.1rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-managed .mg-b span{font-size:.86rem;line-height:1.35;color:var(--ink)}
+.l-it-managed .mg-any{margin-top:auto;display:flex;flex-direction:column;gap:.6rem}
+.l-it-managed .mg-path{position:absolute;left:6rem;right:6rem;top:43.6rem;display:grid;grid-template-columns:9rem repeat(4,1fr);gap:1.6rem;align-items:center;
+  padding-top:1.1rem;border-top:1px solid var(--line)}
+.l-it-managed .mg-s{position:relative;display:flex;align-items:center;gap:.8rem;font-size:1.05rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-managed .mg-s .c-num{width:2.2rem;height:2.2rem;font-size:.9rem}
+.l-it-managed .mg-s:not(:last-child)::after{content:"\2192";position:absolute;right:-1.2rem;color:var(--poppy-l);font-size:1.2rem}

@@ -1,0 +1,56 @@
+/* The people in the call (Red Hat deck, and kit/team for any deck): two to
+   four cards, as many as the markup holds. One hairline card per person: the
+   portrait as a rounded square (the brand wants no portraits in circles),
+   the name, the role and the entity, then what to call them for, with a Red
+   Poppy dash as on the five offers. The cards rise one after the other and
+   each portrait wipes up into place (the resting state is the end state).
+   A lit person gets a Red Poppy edge, the others step back (text in grey,
+   portrait faded, never in black and white), and their line replaces the
+   lead, as on the service map. The PDF shows the three, with the overview lead. */
+.l-im-people .pp-lead{position:relative}
+.l-im-people .pp-lead .im-lead{max-width:62ch;text-wrap:balance;transition:opacity .35s ease}
+.l-im-people .pp-l{position:absolute;left:0;top:0;opacity:0}
+.l-im-people .pp-lead[data-cur] .pp-l0{opacity:0}
+.l-im-people .pp-lead[data-cur="1"] .pp-l[data-p="1"],.l-im-people .pp-lead[data-cur="2"] .pp-l[data-p="2"],
+.l-im-people .pp-lead[data-cur="3"] .pp-l[data-p="3"],.l-im-people .pp-lead[data-cur="4"] .pp-l[data-p="4"]{opacity:1}
+
+.l-im-people .pp-stage{position:absolute;left:6rem;right:6rem;top:17rem;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.6rem;align-items:stretch}
+.l-im-people .pp-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:1.6rem 1.8rem 1.8rem;
+  background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);cursor:pointer;
+  transition:border-color .3s ease}
+.l-im-people .pp-card:hover{border-color:var(--poppy)}
+.l-im-people .pp-k{position:absolute;top:1.7rem;right:1.8rem;font-size:.72rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);
+  text-transform:uppercase;color:var(--poppy);transition:color .3s ease}
+.l-im-people .pp-ph{display:block;width:12rem;height:12rem;border-radius:.6rem;overflow:hidden;background:var(--lgrey);transition:opacity .3s ease}
+.l-im-people .pp-ph img{display:block;width:100%;height:100%;object-fit:cover}
+/* no photo yet: the initials on Light Grey, never an empty frame */
+.l-im-people .pp-ph:not(:has(img)){display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:var(--fw-light);color:var(--grey)}
+/* a cut-out on white sits on Light Grey, as on the next-step slide */
+.l-im-people .pp-ph.cut img{mix-blend-mode:multiply}
+.l-im-people .pp-name{margin-top:1.4rem;font-size:1.75rem;line-height:1.15;letter-spacing:var(--ls-tight);font-weight:var(--fw-med);color:var(--ink);transition:color .3s ease}
+.l-im-people .pp-role{margin-top:.45rem;font-size:1.05rem;line-height:1.35;font-weight:var(--fw-reg);color:var(--ink);transition:color .3s ease}
+.l-im-people .pp-org{margin-top:.2rem;font-size:.9rem;line-height:1.35;font-weight:var(--fw-light);color:var(--grey);transition:color .3s ease}
+.l-im-people .pp-for{align-self:stretch;margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.l-im-people .pp-for .c-k{margin-bottom:.7rem;transition:color .3s ease}
+.l-im-people .pp-pts{display:grid;gap:.5rem}
+.l-im-people .pp-pts > span{display:flex;align-items:center;gap:.65rem;font-size:.98rem;line-height:1.35;color:var(--ink);transition:color .3s ease}
+.l-im-people .pp-pts > span::before{content:"";flex:none;width:.8rem;height:2px;background:var(--poppy);transition:background-color .3s ease}
+
+/* one person lit */
+.l-im-people .pp-card.on{border-color:var(--poppy)}
+.l-im-people .pp-stage[data-cur] .pp-card:not(.on) .pp-ph{opacity:.4}
+.l-im-people .pp-stage[data-cur] .pp-card:not(.on) :is(.pp-name,.pp-role,.pp-org,.pp-pts > span,.pp-k,.c-k){color:var(--grey-l)}
+.l-im-people .pp-stage[data-cur] .pp-card:not(.on) .pp-pts > span::before{background:var(--grey-l)}
+.l-im-people .pp-step{position:absolute;width:0;height:0;overflow:hidden}
+
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-im-people .pp-ph{animation:pp-wipe .8s var(--ease-in) both;animation-delay:calc(var(--d) + .15s)}
+}
+@keyframes pp-wipe{from{clip-path:inset(100% 0 0 0 round .6rem)}to{clip-path:inset(0 round .6rem)}}
+
+/* the PDF: the overview lead only; the people's lines sit on it, hidden */
+body.print-mode .l-im-people .pp-l{display:none}
+
+/* the base deck's team slide (base/team): cards keep a card's width whatever the number of people,
+   so one or two people do not stretch across the slide */
+.l-im-people .pp-stage.fit{grid-auto-columns:minmax(0,26.5rem);justify-content:start}

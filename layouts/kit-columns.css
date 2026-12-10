@@ -1,0 +1,18 @@
+/* Kit · columns. Two to four hairline cards side by side, as many as the
+   markup holds. A card opens on a 3D icon, a logo or a small label, then a
+   title, a few words and points. One card can be the hot one (class "hot"),
+   on Poppy Lighter. An optional line closes the slide under the cards. */
+.l-kit-columns .kc-grid{flex:1;min-height:0;max-height:29rem;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.4rem;align-items:stretch}
+.l-kit-columns .kc-card{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;padding:2.2rem 2.3rem 2.4rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.l-kit-columns .kc-card.hot{background:var(--poppy-ll);border-color:var(--poppy-ll)}
+.l-kit-columns .kc-logo{display:block;height:2.4rem;width:auto;max-width:12rem;object-fit:contain;object-position:left center}
+.l-kit-columns .kc-h{font-size:1.85rem;line-height:1.15;letter-spacing:var(--ls-tight);font-weight:var(--fw-med);color:var(--ink)}
+.l-kit-columns .kc-card.hot .kc-h{color:var(--poppy)}
+.l-kit-columns .kc-p{font-size:1.2rem;line-height:1.5;font-weight:var(--fw-light);color:var(--ink)}
+.l-kit-columns .kc-p b{font-weight:var(--fw-med)}
+.l-kit-columns .kc-card .c-dots{align-self:stretch;margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--line);gap:.6rem}
+.l-kit-columns .kc-card.hot .c-dots{border-top-color:var(--poppy-l)}
+.l-kit-columns .kc-card .c-dots li{font-size:1.1rem;font-weight:var(--fw-light)}
+.l-kit-columns .kc-card .c-dots li b{font-weight:var(--fw-med)}
+.l-kit-columns .kc-foot{margin-top:2.2rem}

@@ -1,0 +1,42 @@
+<!-- Kit · chart. One series in columns, period by period, and the takeaway beside it.
+       --max on .kh-chart   the top of the scale (a round number above the largest value)
+       .kh-tick --t         one hairline per round value, from 0 to --max (four or five in all)
+       .kh-col --v          each value; --i its position, for the rise one after the other
+       class="hl"           the period the story is about: in Red Poppy, its value shown
+       .kh-target --v       optional: a target line, labelled
+     Only the lit column shows its value (the others on hover), so put every value in the notes.
+     Two series that need two scales make two charts, never one chart with two axes.
+     Rewrite, then remove data-sample. -->
+<section class="slide" data-name="Chart" data-layout="kit-chart" data-min="1.5" data-says="How one figure moved, quarter by quarter, and what it means." data-sample>
+<div class="kt-page">
+<div class="im-head">
+  <div class="im-eyebrow rise" style="--d:0s">Progress</div>
+  <h1 class="im-title rise" style="--d:.08s">One Figure, <span class="gr">Quarter by Quarter</span></h1>
+</div>
+<div class="kt-body kh-row">
+  <div class="kh-chart rise" style="--d:.2s;--max:200">
+    <div class="kh-name">What the columns count, per quarter</div>
+    <div class="kh-plot">
+      <span class="kh-tick" style="--t:0"><em>0</em></span>
+      <span class="kh-tick" style="--t:50"><em>50</em></span>
+      <span class="kh-tick" style="--t:100"><em>100</em></span>
+      <span class="kh-tick" style="--t:150"><em>150</em></span>
+      <span class="kh-tick" style="--t:200"><em>200</em></span>
+      <div class="kh-target" style="--v:180"><span>Target 180</span></div>
+      <div class="kh-cols">
+        <div class="kh-col" style="--v:96;--i:0"><b>96</b><i></i><span>Q1</span></div>
+        <div class="kh-col" style="--v:118;--i:1"><b>118</b><i></i><span>Q2</span></div>
+        <div class="kh-col" style="--v:140;--i:2"><b>140</b><i></i><span>Q3</span></div>
+        <div class="kh-col hl" style="--v:165;--i:3"><b>165</b><i></i><span>Q4</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="kh-side rise" style="--d:.35s">
+    <div class="kh-big">+72%</div>
+    <p><b>In one year.</b> One or two sentences on what the figure means, and what we do next to reach the target.</p>
+  </div>
+</div>
+</div>
+
+<aside class="s-notes" hidden><p>About 1.5 minutes. The values: Q1 96, Q2 118, Q3 140, Q4 165; target 180.</p><p>Say the takeaway first, then point at the lit column.</p></aside>
+</section>

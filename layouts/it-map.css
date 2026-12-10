@@ -1,0 +1,26 @@
+/* Service map: five stages rising from left to right, as on the Innovative
+   Tech service map. Each stage hangs above its stop on one rising Red Poppy
+   line; its three services are quiet pills. Every position is a top in rem
+   (no transforms, which the print chassis strips): the curve is drawn on a
+   0-1000 x 0-344 box that starts at 15rem, one unit is .1rem high. */
+.l-it-map .im-head .im-lead{margin-top:1rem;max-width:56ch}
+.l-it-map .sm-curve{position:absolute;left:6rem;right:6rem;top:15rem;height:34.4rem;width:calc(100% - 12rem);overflow:visible}
+.l-it-map .sm-area{fill:var(--poppy-ll);fill-opacity:.5}
+.l-it-map .sm-line{fill:none;stroke:var(--poppy);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.l-it-map .sm-wrap{position:absolute;left:6rem;right:6rem;top:0;height:54rem}
+.l-it-map .sm-dot{position:absolute;width:1.4rem;height:1.4rem;margin:-.7rem 0 0 -.7rem;border-radius:50%;background:#fff;border:2.5px solid var(--poppy)}
+.l-it-map .sm-st{position:absolute;width:15.4rem;margin-left:-7.7rem;height:13rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem}
+.l-it-map .sm-h{display:flex;flex-direction:column;gap:.15rem;margin-bottom:.3rem}
+.l-it-map .sm-n{font-size:.75rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);color:var(--poppy);font-variant-numeric:tabular-nums}
+.l-it-map .sm-h b{font-size:1.25rem;line-height:1.15;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-map .sm-st ul{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.l-it-map .sm-st li{padding:.5rem .8rem;border-radius:.7rem;background:var(--lgrey);font-size:.82rem;line-height:1.3;color:var(--ink)}
+/* stops: x at 10/30/50/70/90 %, y where the curve passes */
+.l-it-map .s1{left:10%}.l-it-map .s2{left:30%}.l-it-map .s3{left:50%}.l-it-map .s4{left:70%}.l-it-map .s5{left:90%}
+.l-it-map .sm-dot.s1{top:45.5rem}.l-it-map .sm-dot.s2{top:43rem}.l-it-map .sm-dot.s3{top:40rem}.l-it-map .sm-dot.s4{top:36.2rem}.l-it-map .sm-dot.s5{top:32rem}
+.l-it-map .sm-st.s1{top:30.9rem}.l-it-map .sm-st.s2{top:28.4rem}.l-it-map .sm-st.s3{top:25.4rem}.l-it-map .sm-st.s4{top:21.6rem}.l-it-map .sm-st.s5{top:17.4rem}
+.l-it-map .sm-dot.s5{background:var(--poppy)}
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-it-map .sm-curve{animation:sm-reveal 1.6s var(--ease-draw) .2s both}
+}
+@keyframes sm-reveal{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}

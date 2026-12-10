@@ -1,0 +1,26 @@
+/* Kit · flow. Three to six steps on one rail, as many as the markup holds.
+   A roadmap marks each step done, now or next: the rail and the dot turn
+   Red Poppy up to the current step, which carries an open ring. A process
+   (class "num" on the list) numbers its steps in Red Poppy circles instead.
+   Steps can appear one by one: put "frag" on each li instead of "rise". */
+.l-kit-flow .kl-flow{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.6rem}
+.l-kit-flow .kl-step{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.l-kit-flow .kl-when{display:flex;align-items:baseline;gap:.7rem;font-size:1.15rem;font-weight:var(--fw-semi);color:var(--ink);font-variant-numeric:tabular-nums}
+.l-kit-flow .kl-when em{font-style:normal;font-size:.72rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.l-kit-flow .kl-step.now .kl-when em{color:var(--poppy)}
+.l-kit-flow .kl-rail{position:relative;align-self:stretch;height:2.6rem;margin:.9rem 0 1.3rem}
+.l-kit-flow .kl-rail::before{content:"";position:absolute;left:0;right:-1.6rem;top:calc(50% - 1px);height:2px;background:var(--line)}
+.l-kit-flow .kl-step:last-child .kl-rail::before{right:0}
+.l-kit-flow .kl-step.done .kl-rail::before{background:var(--poppy)}
+.l-kit-flow .kl-dot{position:absolute;left:0;top:calc(50% - .55rem);box-sizing:border-box;width:1.1rem;height:1.1rem;border-radius:50%;
+  background:#fff;border:2px solid #C9C8C5}
+.l-kit-flow .kl-step.done .kl-dot{background:var(--poppy);border-color:var(--poppy)}
+.l-kit-flow .kl-step.now .kl-dot{left:-.25rem;top:calc(50% - .8rem);width:1.6rem;height:1.6rem;border:.4rem solid var(--poppy)}
+.l-kit-flow .kl-flow.num .kl-rail .c-num{position:absolute;left:0;top:calc(50% - 1.3rem)}
+.l-kit-flow .kl-h{font-size:1.7rem;line-height:1.2;letter-spacing:var(--ls-tight);font-weight:var(--fw-med);color:var(--ink)}
+.l-kit-flow .kl-p{margin-top:.7rem;font-size:1.18rem;line-height:1.45;font-weight:var(--fw-light);color:var(--ink)}
+.l-kit-flow .kl-step .c-dots{margin-top:1rem;gap:.6rem}
+.l-kit-flow .kl-step .c-dots li{font-size:1.12rem;font-weight:var(--fw-light)}
+.l-kit-flow .kl-foot{margin-top:3.2rem}
+/* a short flow sits in the middle of the space under the title, not at its top */
+.l-kit-flow .kt-body{justify-content:center;padding-bottom:3rem}

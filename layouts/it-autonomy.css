@@ -1,0 +1,40 @@
+/* A path to autonomy: three ways of leading, each with its share bar
+   (Devoteam in Red Poppy, your team in the client colour, both labelled),
+   on one arrow of growing maturity; how we plug in, per topic, along the
+   bottom. Without a client the "your team" colour is Dark Grey. */
+.l-it-autonomy .im-head{display:grid;grid-template-columns:1fr auto;column-gap:3rem;align-items:end}
+.l-it-autonomy .im-head>*{grid-column:1}
+.l-it-autonomy .im-head .im-lead{margin-top:1rem;max-width:64ch}
+.l-it-autonomy .au-key{grid-column:2!important;grid-row:3;display:flex;gap:1.4rem;padding-bottom:.35rem;font-size:.7rem;font-weight:var(--fw-semi);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--ink)}
+.l-it-autonomy .au-key span{display:inline-flex;align-items:center;gap:.45rem}
+.l-it-autonomy .au-key i{display:block;width:1.4rem;height:.32rem;border-radius:.16rem}
+.l-it-autonomy .au-key i.d{background:var(--poppy)}.l-it-autonomy .au-key i.c{background:var(--cli)}
+.l-it-autonomy .au-row{position:absolute;left:6rem;right:6rem;top:18.4rem;height:17.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.l-it-autonomy .au-c{display:flex;flex-direction:column;gap:.5rem;padding:1.5rem 1.7rem;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.l-it-autonomy .au-k{font-size:.8rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--poppy)}
+.l-it-autonomy .au-cap{font-size:1.5rem;line-height:1.15;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-autonomy .au-bar{display:flex;gap:4px;height:.32rem;margin-top:.6rem}
+.l-it-autonomy .au-bar i{display:block;height:100%;border-radius:.16rem}
+.l-it-autonomy .au-bar .d{width:var(--dev);background:var(--poppy)}
+.l-it-autonomy .au-bar .c{flex:1;background:var(--cli)}
+.l-it-autonomy .au-bl{display:flex;justify-content:space-between;font-size:.65rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);
+  text-transform:uppercase;color:var(--grey)}
+.l-it-autonomy .au-c .c-dots{margin-top:.7rem}
+.l-it-autonomy .au-c .c-dots li{font-size:.9rem}
+.l-it-autonomy .au-arrow{position:absolute;left:6rem;right:6rem;top:37.2rem;display:flex;align-items:center;gap:1rem;font-size:.7rem;
+  font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.l-it-autonomy .au-arrow i{position:relative;flex:1;height:2px;background:var(--poppy-l)}
+.l-it-autonomy .au-arrow i::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:10px solid var(--poppy-l);border-right:0}
+.l-it-autonomy .au-forms{position:absolute;left:6rem;right:6rem;top:40.8rem;display:grid;grid-template-columns:11rem 1fr;align-items:start;gap:2rem;
+  padding-top:1.1rem;border-top:1px solid var(--line)}
+.l-it-autonomy .au-forms .c-k{padding-top:.15rem}
+.l-it-autonomy .au-fl{display:grid;grid-template-columns:repeat(4,1fr)}
+.l-it-autonomy .au-f{display:flex;flex-direction:column;gap:.25rem;padding-right:1.4rem}
+.l-it-autonomy .au-f+.au-f{padding-left:1.4rem;border-left:1px solid var(--line)}
+.l-it-autonomy .au-f b{font-size:1rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-autonomy .au-f span{font-size:.85rem;line-height:1.35;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-it-autonomy .au-bar .d{animation:au-fill .8s var(--ease-in) both;animation-delay:calc(var(--d,0s) + .5s)}
+}
+@keyframes au-fill{from{width:50%}}

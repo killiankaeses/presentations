@@ -1,0 +1,23 @@
+<!-- Kit · cover. Nothing to edit here: everything comes from the deck file (decks/<deck>.json, "vars").
+       cover_title    the title (else the deck's title). <span class="gr">...</span> sets key words in Red Poppy, <br> breaks a line
+       cover_kicker   a small line above the title, e.g. "Internal · Partnership review"
+       cover_sub      a line under the title
+       cover_meta     the line by the duo bar; by default "Client × Devoteam <entity> · date", or "Devoteam <entity> · date"
+       presenters     who presents, under that line
+       cover_img      the photo (default assets/img/light-trail-dusk.jpg), cover_pos its focus (default 30% 50%)
+       cover_says, cover_notes   the message and the speaker notes
+     Each line left empty is left out. -->
+<section class="slide" data-name="Cover" data-layout="im-cover" data-min="1" data-says="{{cover_says|The subject of this meeting, and who is in it.}}">
+<div class="cv-img cv-photo zoom-in" style="--pos:{{cover_pos|30% 50%}}"><img src="{{cover_img|assets/img/light-trail-dusk.jpg}}" alt=""></div>
+<div class="cv-veil"></div>
+<div class="cv-copy">
+  <div class="im-eyebrow cv-kick rise" style="--d:.2s">{{cover_kicker|}}</div>
+  <h1 class="cv-h rise" style="--d:.3s">{{cover_heading}}</h1>
+  <p class="cv-sub rise" style="--d:.38s">{{cover_sub|}}</p>
+  <div class="cv-meta rise" style="--d:.45s"><span class="duo" aria-hidden="true"><span class="c"><i></i></span><span class="d"><i></i></span></span><span>{{cover_meta}}</span></div>
+  <div class="cv-who rise" style="--d:.52s">{{presenters|}}</div>
+</div>
+<div class="cv-tag rise" style="--d:.6s">{{tagline|Building Agents of Change}}</div>
+
+<aside class="s-notes" hidden><p>{{cover_notes|About 1 minute. Welcome everyone, say what this meeting is for, how long it takes, and what you want to leave with.}}</p></aside>
+</section>

@@ -1,0 +1,151 @@
+/* ============================================================
+   DECK THEME, Devoteam Brand Guidelines 2026. Loads after base.css.
+   Taken from the first client deck (October 2026), where it was written.
+
+   Two jobs:
+   1. Bring the template up to the 2026 brand: Light titles with a
+      Medium key word, -2% tracking, 1.1 leading, 0.05em eyebrows, the
+      reduced palette, white slides, no orbs and no gradients.
+   2. Define "their side": --cli is the client colour. A deck with a
+      client sets it in decks/<deck>.json (client.color); without a
+      client it stays Dark Grey and reads as "your team". Accent only,
+      never a slide background, never running text, and always next to
+      a word label.
+   ============================================================ */
+:root{
+  /* ---- brand 2026: text is one dark grey ---- */
+  --ink:#3C3C3A;
+  --ink-soft:#3C3C3A;
+  --grey:#6F6F6A;          /* small secondary text only (captions, footnotes) */
+  --grey-l:#8C8C87;
+
+  /* ---- brand 2026: secondary surfaces ---- */
+  --lgrey:#EFEEEE;
+  --steel:#C9D5E1;
+  --aqua:#C9D5E1;          /* retired colour, mapped to Steel Blue */
+  --beige:#EFEEEE;         /* retired colour, mapped to Light Grey */
+  --poppy-bg:#FDDADE;
+  --poppy-tint:#FDDADE;
+  --ctx-bg:#FDDADE;
+  --line:#E3E2E2;          /* hairlines, neutral instead of warm */
+  --line-2:#EFEEEE;
+  --panel:#EFEEEE;
+  --panel-2:#EFEEEE;
+  --stage-bg:#EFEEEE;
+
+  /* ---- brand 2026: data accents, charts only ---- */
+  --gold:#E6B04B;
+  --jade:#2F9A80;
+  --deep-blue:#0F4A6E;
+  --fire:#E6B04B; --mint:#2F9A80; --lagoon:#0F4A6E; --candy:#FCA2AE; --violet:#0F4A6E;
+
+  /* ---- brand 2026: type ---- */
+  --font:'Montserrat','Aptos',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --ls-tight:-.02em;
+  --lh-tight:1.1;
+  --lh-body:1.5;
+  --ls-caps:.05em;
+
+  /* ---- the client, their side. build.py overrides these from client.color ---- */
+  --cli:#3C3C3A;           /* their colour in the UI; Dark Grey when the deck has no client */
+  --cli-line:#C9C8C5;      /* a hairline in their colour */
+  --cli-2:#3C3C3A;         /* their colour in data bars and legends, always labelled */
+  --cli-text:#3C3C3A;      /* their colour where it labels text (kept readable) */
+  --cli-soft:#F4F4F3;      /* a quiet fill behind their side */
+
+  /* ---- an alert colour for the fraud graph: not the brand, not the client ---- */
+  --alert:#E1334B;
+
+  /* ---- motion: decelerate in, draw paths with ease-in-out ---- */
+  --ease-in:cubic-bezier(.05,.7,.1,1);
+  --ease-draw:cubic-bezier(.65,0,.35,1);
+}
+
+/* ---------- the chassis: white, calm ---------- */
+.slide{background:#fff;padding:0}
+.slide::before,.slide::after{display:none}
+body{color:var(--ink)}
+
+/* ---------- logos, top right: real files only ---------- */
+.s-logos-tr{top:2rem;right:6rem;gap:1.6rem}
+.s-logos-tr .l-dev{height:2rem}
+.s-logos-tr .l-cli{height:var(--cli-h,3.2rem);max-width:none}
+.s-logos-tr .l-sep{height:2.2rem;background:var(--line)}
+
+/* ---------- footer: the deck's sign-off (decks/<deck>.json: footer), number right ---------- */
+.s-foot{left:6rem;right:6rem;bottom:1.7rem;font-size:.7rem;font-weight:var(--fw-med);color:var(--grey-l)}
+.s-foot .ft{color:var(--poppy);font-weight:var(--fw-semi);letter-spacing:.01em}
+
+/* ---------- the nav pill stays out of the picture until the pointer is on the page ---------- */
+body:not(:hover) #bar{opacity:0}
+
+/* ---------- shared type ---------- */
+.im-eyebrow{font-size:.8rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;
+  color:var(--poppy);line-height:1.3}
+.im-title{font-size:3.2rem;line-height:var(--lh-tight);letter-spacing:var(--ls-tight);font-weight:var(--fw-light);
+  color:var(--ink);text-wrap:balance}
+.im-title b{font-weight:var(--fw-med)}
+.im-title .gr{font-weight:var(--fw-med);color:var(--poppy)}
+.im-lead{font-size:1.2rem;line-height:1.45;font-weight:var(--fw-light);color:var(--ink);max-width:46ch}
+.im-lead b{font-weight:var(--fw-med)}
+.im-label{font-size:.8rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.im-num{font-variant-numeric:tabular-nums}
+
+/* the standard content head, top left at the 6rem margin */
+.im-head{position:absolute;left:6rem;top:5.6rem;right:6rem}
+.im-head .im-eyebrow{margin-bottom:1rem}
+
+/* ---------- the duo bar: the client and Devoteam, labelled ---------- */
+.duo{display:inline-flex;gap:.5rem;align-items:flex-start}
+.duo>span{display:flex;flex-direction:column;gap:.5rem}
+.duo>span>i{display:block;width:2.6rem;height:.24rem;border-radius:.12rem}
+.duo .c>i{background:var(--cli)}
+.duo .d>i{background:var(--poppy)}
+.duo em{font-style:normal;font-size:.7rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);
+  text-transform:uppercase;color:var(--grey);line-height:1}
+
+/* ---------- placeholders for the AI visuals: a quiet label, never a broken image ---------- */
+.im-ph{background:var(--lgrey)}
+
+/* ---------- entrance motion ----------
+   The resting state of every element is its final state. Motion is added
+   only when the viewer has not asked for reduced motion, so screenshots,
+   the PDF and reduced-motion viewers all get the finished slide. */
+@media (prefers-reduced-motion:no-preference){
+  .slide.active .rise{animation:im-rise .6s var(--ease-in) both;animation-delay:var(--d,0s)}
+  .slide.active .fade{animation:im-fade .9s ease both;animation-delay:var(--d,0s)}
+  .slide.active .zoom-in>*{animation:im-zoom 1.6s var(--ease-in) both}
+}
+@keyframes im-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes im-fade{from{opacity:0}to{opacity:1}}
+@keyframes im-zoom{from{transform:scale(1.04)}to{transform:none}}
+
+/* ---------- the five moments: one eyebrow on every moment slide ----------
+   The same line icon as on the overview, "Moment N of 5 · name", and a
+   progress bar of five steps: done and current in Red Poppy, still to come
+   in Light Grey, so the position reads at a glance. */
+.im-phase{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.im-phase .ph-ic{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid var(--poppy);color:var(--poppy);
+  display:flex;align-items:center;justify-content:center;background:#fff}
+.im-phase .ph-ic:has(img){width:2.75rem;height:2.75rem;border:none;background:none;box-shadow:0 3px 10px rgba(60,60,58,.10)}
+.im-phase .ph-ic img{width:100%;height:100%;border-radius:50%;object-fit:contain}
+.im-phase .ph-ic svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.im-phase .ph-t{font-size:.8rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--poppy)}
+.im-phase .ph-bar{display:flex;gap:5px;margin-left:.6rem}
+.im-phase .ph-bar i{display:block;width:2.2rem;height:.32rem;border-radius:.16rem;background:#E3E2E2}
+.im-phase .ph-bar[data-p="1"] i:nth-child(-n+1),.im-phase .ph-bar[data-p="2"] i:nth-child(-n+2),
+.im-phase .ph-bar[data-p="3"] i:nth-child(-n+3),.im-phase .ph-bar[data-p="4"] i:nth-child(-n+4),
+.im-phase .ph-bar[data-p="5"] i:nth-child(-n+5){background:var(--poppy)}
+
+/* ---------- the cover photo, with room for a real the client screen ----------
+   The frame keeps the photo's own 2400 x 1340 geometry (height-filled, cropped
+   like object-position 30%), so a screenshot can sit exactly on the phone
+   screen. Screen measured in cover.jpg: x 600-934, y 291-1010, upright.
+   deck.yaml lists assets/the client-screen.png under `screen:`; while that file
+   does not exist the build leaves the box empty and it is not shown. */
+.ph-frame{position:absolute;top:0;bottom:0;aspect-ratio:2400 / 1340;left:calc((100% - 100vh * 2400 / 1340) * .3)}
+.ph-frame>img{width:100%;height:100%;display:block}
+.ph-screen{position:absolute;left:25%;top:21.72%;width:13.92%;height:53.66%;border-radius:13% / 6%;overflow:hidden;background:#fff}
+.ph-screen:not(:has(img)){display:none}
+.ph-screen img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ph-notch{position:absolute;left:25.1%;width:50.6%;top:0;height:3.75%;background:#1c1c1c;border-radius:0 0 1.2rem 1.2rem / 0 0 .9rem .9rem}

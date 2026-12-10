@@ -1,0 +1,787 @@
+/* ============================================================
+   DEVOTEAM BRAND TOKENS
+   The only file in the repo that defines a colour, a type size
+   or a spacing step. Everything else references these.
+   Brand Guidelines, April 2026.
+
+   A customer repo does not edit this file. To tint a deck for a
+   customer, set customer.accent in customer/deck.yaml, which
+   overrides --ctx* on :root at build time and nothing else.
+   ============================================================ */
+:root{
+  /* ---- PRIMARY. Text, icons, calls to action. ---- */
+  --poppy:#F8485E;        /* Red poppy, the brand colour */
+  --poppy-d:#e1334b;      /* pressed / hover */
+  --poppy-l:#FCA2AE;      /* Poppy light */
+  --poppy-ll:#FDDADE;     /* Poppy lighter */
+  --ink:#3C3C3A;          /* Dark grey, headings */
+  --ink-soft:#4a4a47;     /* body text */
+  --grey:#6f6f6a;         /* secondary text */
+  --grey-l:#9a9a95;       /* tertiary text, footers */
+
+  /* ---- SECONDARY. Backgrounds and graphics only, never text. ---- */
+  --aqua:#D7EBE7;
+  --beige:#EFEADC;
+  --lgrey:#EFEEEE;        /* Light grey */
+  --poppy-bg:#FFF5F6;
+  --poppy-tint:#FEEEF1;
+
+  /* ---- ACCENT. Data-viz and section coding only. Never text or bg. ---- */
+  --fire:#FCC354;
+  --mint:#5AB891;
+  --lagoon:#4A8CCA;
+  --candy:#EC86A3;
+  --violet:#63238C;
+
+  /* ---- NEUTRALS ---- */
+  --white:#fff;
+  --line:#eceae7;
+  --line-2:#f4f2ef;
+  --panel:#faf9f7;
+  --panel-2:#f3f1ee;
+  --stage-bg:#e7e6e3;
+
+  /* ---- CONTEXT ACCENT ----
+     Defaults to poppy. build.py rewrites these three from
+     customer.accent when a deck asks for a different accent. */
+  --ctx:#F8485E;
+  --ctx-bg:#FFF5F6;
+  --ctx-l:#FCA2AE;
+
+  /* ---- TYPE ----
+     The deck is authored at 1920x1080. html{font-size} below scales the
+     root em with whichever axis is the binding one, so every rem-based
+     size is a fixed fraction of the stage and the deck renders identically
+     at 1280x720, on a projector, and in the 1920x1080 PDF export.
+
+     This is what the source decks did not do: their type was clamped in
+     absolute rem, so the same slide that fitted on a laptop collided with
+     its own headline when exported at a different page size. */
+  --font:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --fs-eyebrow:.74rem;
+  --fs-title:clamp(1.8rem,3.2vw,2.9rem);
+  --fs-title-lg:clamp(2.1rem,4vw,3.5rem);
+  --fs-hero:clamp(2.4rem,4.6vw,4rem);
+  --fs-lead:clamp(.92rem,1.08vw,1.1rem);
+  --fs-body:clamp(.9rem,1vw,1.02rem);
+  --fs-small:.86rem;
+  --fs-micro:.72rem;
+  --fs-bignum:clamp(2.6rem,5.4vw,4.6rem);
+  --lh-tight:1.12;
+  --lh-body:1.55;
+  --ls-tight:-.012em;
+  --ls-caps:.16em;
+  --fw-light:300; --fw-reg:400; --fw-med:500; --fw-semi:600; --fw-bold:700; --fw-black:800;
+
+  /* ---- SPACING. Slide padding is viewport-relative so it holds at any stage size. ---- */
+  --pad-y:5.2vh;
+  --pad-x:5.2vw;
+  --pad-bottom:7.2vh;
+  --gap-xs:.6vh;
+  --gap-s:1.5vh;
+  --gap-m:2.6vh;
+  --gap-l:3.4vh;
+  --gap-col:2.2vw;
+
+  /* ---- SHAPE ---- */
+  --radius:15px;
+  --radius-lg:25px;
+  --radius-s:12px;
+  --shadow:0 18px 50px rgba(60,60,58,.10),0 4px 14px rgba(60,60,58,.05);
+  --shadow-s:0 8px 24px rgba(60,60,58,.07);
+  --shadow-xs:0 2px 10px rgba(60,60,58,.05);
+
+  /* ---- BACKGROUND IMAGE OVERLAY ----
+     Every photo behind text goes through this scrim. Tuned so
+     white text on any of the reference photographs clears 4.5:1.
+     check.mjs measures contrast against it and fails if it drops. */
+  --scrim:linear-gradient(104deg,rgba(28,28,30,.90) 0%,rgba(28,28,30,.72) 42%,rgba(28,28,30,.34) 100%);
+  /* scrim: soft is for a photograph that is already dark. Over a bright one it
+     will not clear 4.5:1 and check.mjs will say so, measured against the actual
+     pixels. .62 is the floor at which white text clears 4.5:1 over pure white,
+     so a soft scrim is safe by default and only fails on a genuinely blown-out
+     image. */
+  --scrim-soft:linear-gradient(180deg,rgba(28,28,30,.62) 0%,rgba(28,28,30,.80) 100%);
+
+  /* ---- MOTION ---- */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --t-slide:.5s;
+  --t-frag:.45s;
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--t-slide:.001s;--t-frag:.001s}
+}
+
+/* One rem = 20px on a 1920x1080 stage. Sized for a room, not a laptop:
+   a deck is read from four metres away, not from arm's length., and the same fraction of the stage at
+   any other size. Driven by the binding axis so a wider-than-16:9 window does
+   not overflow the slide vertically. */
+html{font-size:min(calc(100vw / 1920 * 20), calc(100vh / 1080 * 20))}
+
+/* ============================================================
+   BASE. The slide chassis: stage, transitions, typography,
+   logos, footer, nav bar, print. No layout lives here; layouts
+   are in layouts.css, per-slide CSS ships next to the slide.
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--font);
+  color:var(--ink-soft);
+  background:var(--stage-bg);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+img{display:block;max-width:100%}
+a{color:var(--ctx)}
+
+/* ---------- STAGE ---------- */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:var(--pad-y) var(--pad-x) var(--pad-bottom);
+  overflow:hidden;
+  background:linear-gradient(168deg,#ffffff 0%,#fdfcfb 60%,#fdf7f7 100%);
+  opacity:0;visibility:hidden;transform:scale(.985);
+  transition:opacity var(--t-slide) ease,transform var(--t-slide) var(--ease),visibility var(--t-slide);
+}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+/* the two soft orbs that give a plain slide some depth */
+.slide::before{content:"";position:absolute;width:44vw;height:44vw;right:-13vw;top:-16vw;border-radius:50%;
+  z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(252,162,174,.16),transparent 66%);
+  transition:transform .4s ease-out}
+.slide::after{content:"";position:absolute;width:38vw;height:38vw;left:-14vw;bottom:-18vw;border-radius:50%;
+  z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(215,235,231,.5),transparent 66%);
+  transition:transform .4s ease-out}
+.slide.active::before{transform:translate(calc(var(--px,0)*-18px),calc(var(--py,0)*-14px))}
+.slide.active::after{transform:translate(calc(var(--px,0)*15px),calc(var(--py,0)*12px))}
+.slide>*{position:relative;z-index:1}
+
+/* ---------- ENTRANCE ---------- */
+.slide.active .stag{animation:rise .6s var(--ease) both}
+.slide.active .stag-1{animation-delay:.05s}.slide.active .stag-2{animation-delay:.13s}
+.slide.active .stag-3{animation-delay:.22s}.slide.active .stag-4{animation-delay:.32s}
+.slide.active .stag-5{animation-delay:.42s}.slide.active .stag-6{animation-delay:.52s}
+.slide.active .stag-7{animation-delay:.62s}.slide.active .stag-8{animation-delay:.72s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.frag{opacity:0;transform:translateY(12px);transition:opacity var(--t-frag) ease,transform var(--t-frag) var(--ease)}
+.frag.shown{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .slide.active .stag{animation:none}
+  .frag{opacity:1;transform:none}
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:var(--fs-eyebrow);font-weight:var(--fw-bold);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--ctx);margin-bottom:var(--gap-s)}
+.eyebrow::before{content:"";width:30px;height:3px;border-radius:3px;background:var(--ctx)}
+h1.title{font-size:var(--fs-title);line-height:var(--lh-tight);font-weight:var(--fw-light);color:var(--ink);
+  letter-spacing:var(--ls-tight);margin-bottom:var(--gap-xs)}
+h1.title b{font-weight:var(--fw-semi)}
+h1.title .gr{color:var(--ctx);font-weight:var(--fw-semi)}
+.lead,.explain{font-size:var(--fs-lead);line-height:var(--lh-body);color:var(--grey);max-width:70ch;font-weight:var(--fw-reg)}
+/* The subtitle under a title runs the width of the slide. Capped at 70ch it
+   wrapped into the left half and left the right half of the head empty. */
+.slide-head .explain{max-width:none}
+.lead b,.explain b{color:var(--ink);font-weight:var(--fw-semi)}
+.slide-head{flex:none;margin-bottom:var(--gap-m)}
+.slide-body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0}
+
+/* ---------- LOGOS ----------
+   Every slide carries Devoteam and the customer mark, top right.
+   The dark variants are swapped in by the build on photo slides. */
+.s-logos-tr{position:absolute;top:3.6vh;right:var(--pad-x);display:flex;align-items:center;gap:14px;z-index:3}
+.s-logos-tr .l-dev{height:30px;width:auto}
+.s-logos-tr .l-cli{height:30px;width:auto;max-width:170px;object-fit:contain}
+.s-logos-tr .l-sep{width:1px;height:22px;background:var(--line);flex:none}
+.divider-slide .s-logos-tr .l-sep,.title-slide .s-logos-tr .l-sep{background:rgba(255,255,255,.32)}
+/* a customer logo with no usable file renders as a labelled placeholder,
+   never as a broken image and never as something we drew ourselves */
+.logo-placeholder{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;
+  border:1px dashed var(--grey-l);border-radius:6px;font-size:.6rem;font-weight:var(--fw-bold);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--grey-l);white-space:nowrap}
+.divider-slide .logo-placeholder,.title-slide .logo-placeholder{border-color:rgba(255,255,255,.5);color:rgba(255,255,255,.8)}
+
+/* ---------- SPEAKER NOTES ----------
+   Rendered from `notes:` in deck.yaml, never shown on the slide. nav.js
+   opens them in a presenter window (N). */
+.s-notes{display:none!important}
+
+/* ---------- FOOTER ---------- */
+.s-foot{position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:2.6vh;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;font-size:.72rem;color:var(--grey-l);font-weight:var(--fw-med);z-index:1}
+.s-foot .strap{display:none}          /* off across the deck; markup stays so it can come back */
+.s-foot .num{font-variant-numeric:tabular-nums;flex:none;min-width:44px;text-align:right}
+.divider-slide .s-foot,.title-slide .s-foot{color:rgba(255,255,255,.7)}
+
+/* ---------- CHIPS AND LABELS ---------- */
+.lab{display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-micro);font-weight:var(--fw-bold);
+  letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:var(--radius-s);
+  background:var(--poppy-tint);color:var(--poppy)}
+.lab.neutral{background:var(--lgrey);color:var(--grey)}
+
+/* ---------- TODO MARKER ----------
+   Anything the deck cannot know yet renders visibly, so it can never
+   be presented by accident. check.mjs reports every one as a warning. */
+.todo{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;
+  background:#FFF3CD;color:#8A6100;border:1px solid #E8C96A;
+  font-size:.7rem;font-weight:var(--fw-bold);letter-spacing:.04em;text-transform:uppercase}
+.todo::before{content:"TODO"}
+.todo span{font-weight:var(--fw-med);text-transform:none;letter-spacing:0}
+
+/* ---------- NAV BAR ---------- */
+#bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-s);z-index:50;transition:opacity .3s,transform .3s;font-size:.76rem}
+#bar.hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(12px)}
+.bbtn{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;cursor:pointer;
+  color:var(--ink-soft);padding:6px 9px;border-radius:999px;font:inherit;font-weight:var(--fw-semi)}
+.bbtn:hover{background:var(--poppy-tint);color:var(--poppy)}
+.bbtn svg{width:17px;height:17px}
+#bar .pnum{font-variant-numeric:tabular-nums;color:var(--grey);min-width:52px;text-align:center}
+#bar .sep{width:1px;height:18px;background:var(--line)}
+#dots{display:flex;gap:5px;max-width:34vw;overflow:hidden}
+.dot{width:7px;height:7px;border-radius:50%;border:none;padding:0;cursor:pointer;background:var(--line);transition:.2s}
+.dot.on{background:var(--ctx);transform:scale(1.25)}
+.dot:hover{background:var(--poppy-l)}
+
+/* ---------- PRINT / PDF ----------
+   print-mode lays every slide into the page flow, one per page.
+   The page box is 1920x1080 because the type uses clamp() against
+   vw: at a smaller page the text comes out proportionally larger
+   and collides with its own headlines. Keep these in step. */
+@page{size:1920px 1080px;margin:0}
+/* The export is 1920x1080 because that is the size the deck is authored at.
+   html{font-size} is viewport-driven, and the print viewport is the page box,
+   so the two stay in step automatically. Changing @page means changing nothing
+   else, which was not true of the decks this template came from. */
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #bar,#fsbtn{display:none!important}
+}
+/* Backgrounds print even when the dialog's "Background graphics" box is
+   unticked, as it is by default: the tiles, the Red Poppy number circles and
+   the icons drawn as backgrounds would otherwise drop out of the PDF. */
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* print-mode sets the type at its export size on screen too, so what the
+   engine measures before printing (the rings) is measured at 1920x1080 */
+html:has(> body.print-mode){font-size:20px}
+/* CSS masks do not survive the PDF in every viewer (Preview draws their
+   edges hard), so in print-mode each layout swaps its masks for white
+   overlays of the same shape, which look the same on a white slide. The
+   overlays reach 2px past the image, or its edge shows as a hairline. */
+body.print-mode{overflow:visible;background:#fff}
+body.print-mode #stage{position:static;display:block}
+body.print-mode .slide{
+  position:relative;inset:auto;width:1920px;height:1080px;
+  opacity:1!important;visibility:visible!important;transform:none!important;
+  page-break-after:always;break-after:page;
+  /* Chrome's print rasteriser fills a large blurred shadow as a solid grey
+     rectangle, so shadows go and the hairline borders carry the cards */
+  box-shadow:none!important;
+}
+body.print-mode .slide *{
+  animation:none!important;transition:none!important;
+  opacity:1!important;transform:none!important;
+  box-shadow:none!important;
+}
+body.print-mode .frag{opacity:1!important;transform:none!important}
+body.print-mode #bar{display:none}
+
+/* ============================================================
+   LAYOUTS. Fifteen slide types. Every one accepts a background
+   image (.bg-img + .bg-scrim) and the customer logo (.s-logos-tr),
+   both optional; a layout renders correctly with neither.
+
+   A slide picks its layout with layout: <name> in deck.yaml, which
+   the build turns into class="slide l-<name>".
+   ============================================================ */
+
+/* ---------- shared photo background ---------- */
+.bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.bg-scrim{position:absolute;inset:0;z-index:1;background:var(--scrim)}
+.bg-scrim.soft{background:var(--scrim-soft)}
+.has-bg{color:rgba(255,255,255,.9)}
+.has-bg h1.title,.has-bg .l-h{color:#fff}
+.has-bg .lead,.has-bg .explain{color:rgba(255,255,255,.82)}
+.has-bg .eyebrow{color:#fff}
+.has-bg .eyebrow::before{background:var(--ctx)}
+.has-bg>*:not(.bg-img):not(.bg-scrim):not(.s-foot):not(.s-logos-tr){position:relative;z-index:2}
+/* the footer and the logo pair stay pinned. Without the exclusions above they
+   fall back into the flow on photo slides and the last line of copy lands on
+   top of the slide number. */
+.has-bg>.s-foot,.has-bg>.s-logos-tr{z-index:3}
+/* orbs off when a photo is carrying the slide */
+.has-bg::before,.has-bg::after{display:none}
+
+/* shared big heading used by the photo layouts */
+.l-h{font-size:var(--fs-hero);line-height:1.06;font-weight:var(--fw-light);letter-spacing:-.02em;color:var(--ink)}
+.l-h b{font-weight:var(--fw-bold)}
+.l-h .gr{color:var(--ctx);font-weight:var(--fw-bold)}
+.has-bg .l-h .gr{color:var(--poppy-l)}
+
+/* ============ 1 · TITLE ============ */
+.l-title{justify-content:flex-end;padding-bottom:9vh}
+.l-title .t-logos{display:flex;align-items:center;gap:18px;margin-bottom:var(--gap-l)}
+.l-title .t-logos img{height:38px;width:auto;max-width:200px;object-fit:contain}
+.l-title .t-logos .l-sep{width:1px;height:30px;background:rgba(255,255,255,.4)}
+.l-title .t-eyebrow{font-size:var(--fs-eyebrow);font-weight:var(--fw-bold);letter-spacing:var(--ls-caps);
+  text-transform:uppercase;color:var(--poppy-l);margin-bottom:var(--gap-s)}
+.l-title .l-h{max-width:20ch}
+.l-title .t-sub{margin-top:var(--gap-m);font-size:var(--fs-lead);line-height:var(--lh-body);max-width:78ch}
+.l-title .t-tag{margin-top:var(--gap-l);display:inline-flex;align-self:flex-start;padding:7px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);font-size:var(--fs-small);font-weight:var(--fw-semi)}
+
+/* ============ 2 · SECTION DIVIDER ============ */
+.l-divider{justify-content:center}
+.l-divider .d-count{font-size:var(--fs-small);font-weight:var(--fw-bold);letter-spacing:var(--ls-caps);
+  text-transform:uppercase;color:var(--poppy-l);margin-bottom:var(--gap-s)}
+.l-divider .l-h{max-width:18ch}
+.l-divider .d-sub{margin-top:var(--gap-m);font-size:var(--fs-lead);line-height:var(--lh-body);max-width:78ch}
+.l-divider .d-list{margin-top:var(--gap-l);display:flex;flex-direction:column;gap:var(--gap-s);max-width:62ch}
+.l-divider .d-item{display:flex;gap:16px;align-items:flex-start;padding-left:18px;border-left:2px solid rgba(255,255,255,.22)}
+.l-divider .d-no{font-size:var(--fs-small);font-weight:var(--fw-bold);color:var(--poppy-l);flex:none;
+  font-variant-numeric:tabular-nums;padding-top:2px}
+.l-divider .d-t{font-weight:var(--fw-semi);color:#fff;font-size:var(--fs-body)}
+.l-divider .d-s{font-size:var(--fs-small);color:rgba(255,255,255,.72);margin-top:2px}
+
+/* ============ 3 · AGENDA ============ */
+.l-agenda .ag-list{display:flex;flex-direction:column;gap:var(--gap-s);flex:1;justify-content:flex-start}
+.l-agenda .ag-item{display:flex;align-items:center;gap:20px;padding:1.9vh 1.6vw;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--white);cursor:pointer;transition:.22s var(--ease)}
+.l-agenda .ag-item:hover{border-color:var(--ctx);transform:translateX(6px);box-shadow:var(--shadow-xs)}
+.l-agenda .ag-num{flex:none;width:38px;height:38px;border-radius:var(--radius-s);display:flex;align-items:center;
+  justify-content:center;background:var(--poppy-tint);color:var(--ctx);font-weight:var(--fw-bold);
+  font-variant-numeric:tabular-nums}
+.l-agenda .ag-item:hover .ag-num{background:var(--ctx);color:#fff}
+.l-agenda .ag-tx{flex:1;min-width:0}
+.l-agenda .ag-t{font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--ink)}
+.l-agenda .ag-d{font-size:var(--fs-small);color:var(--grey);margin-top:2px}
+.l-agenda .ag-time{flex:none;font-size:var(--fs-small);color:var(--grey-l);font-weight:var(--fw-semi);
+  font-variant-numeric:tabular-nums}
+.l-agenda .ag-hint{margin-top:var(--gap-m);font-size:var(--fs-small);color:var(--grey-l);text-align:center}
+
+/* ============ 4 · TEXT WITH IMAGE ============ */
+.l-text-image .ti-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-col);align-items:center;flex:1;min-height:0}
+.l-text-image.flip .ti-wrap{grid-template-columns:1fr 1fr}
+.l-text-image.flip .ti-copy{order:2}
+.l-text-image .ti-copy{display:flex;flex-direction:column;justify-content:center;min-height:0;gap:var(--gap-m)}
+.l-text-image .ti-points{display:flex;flex-direction:column;gap:var(--gap-m)}
+.l-text-image .ti-pt{display:flex;gap:15px;align-items:flex-start}
+.l-text-image .ti-pi{width:40px;height:40px;border-radius:var(--radius-s);flex:none;display:flex;align-items:center;
+  justify-content:center;background:var(--poppy-tint);color:var(--ctx)}
+.l-text-image .ti-pi svg{width:21px;height:21px}
+.l-text-image .ti-t{font-size:var(--fs-body);line-height:1.5;color:var(--ink-soft)}
+.l-text-image .ti-t b{color:var(--ink);font-weight:var(--fw-bold)}
+.l-text-image .ti-media{position:relative;height:100%;min-height:0;border-radius:var(--radius-lg);overflow:hidden;
+  background:var(--panel-2);display:flex;align-items:center;justify-content:center}
+.l-text-image .ti-media img{width:100%;height:100%;object-fit:cover}
+.l-text-image .ti-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;font-size:var(--fs-small);
+  color:#fff;background:linear-gradient(0deg,rgba(28,28,30,.78),transparent)}
+
+/* ============ 5 · TWO COLUMN ============ */
+.l-two-column .tc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-col);flex:0 1 auto;
+  min-height:0;align-items:stretch}
+.l-two-column .tc-col{display:flex;flex-direction:column;gap:var(--gap-s);padding:2.9vh 1.6vw;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--white);min-height:0}
+.l-two-column .tc-col.accent{background:var(--poppy-bg);border-color:var(--poppy-ll)}
+.l-two-column .tc-h{font-size:var(--fs-body);font-weight:var(--fw-bold);color:var(--ink);
+  padding-bottom:var(--gap-s);border-bottom:1px solid var(--line)}
+.l-two-column .tc-col.accent .tc-h{color:var(--ctx);border-color:var(--poppy-ll)}
+/* Block, not flex. A flex bullet turns every <b> in the sentence into its own
+   flex item, so "the largest ERP carries <b>thirty years</b> of customisation"
+   came out as three columns with gaps in the middle of the sentence. The dot
+   is positioned instead, which leaves the text one normal text flow. */
+.l-two-column .tc-li{position:relative;padding-left:17px;font-size:var(--fs-body);line-height:1.5;color:var(--ink-soft)}
+.l-two-column .tc-li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ctx)}
+.l-two-column .tc-li b{color:var(--ink);font-weight:var(--fw-semi)}
+.l-two-column .tc-note{margin-top:var(--gap-m);padding:1.8vh 1.4vw;border-radius:var(--radius-s);
+  background:var(--lgrey);font-size:var(--fs-small);color:var(--grey);line-height:1.5}
+
+/* ============ 6 · BIG NUMBER ============ */
+.l-big-number .bn-wrap{display:flex;gap:var(--gap-col);flex:1;align-items:stretch;justify-content:center;
+  max-height:52vh}
+.l-big-number .bn-cell{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:var(--gap-s);padding:3vh 1.2vw;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--white)}
+.l-big-number .bn-n{font-size:var(--fs-bignum);font-weight:var(--fw-light);color:var(--ctx);line-height:1;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.l-big-number .bn-n b{font-weight:var(--fw-bold)}
+.l-big-number .bn-l{font-size:var(--fs-body);color:var(--grey);line-height:1.45;max-width:22ch}
+.l-big-number .bn-l b{color:var(--ink);font-weight:var(--fw-semi)}
+.l-big-number .bn-src{margin-top:var(--gap-m);font-size:.74rem;color:var(--grey-l);text-align:center}
+
+/* ============ 7 · QUOTE ============ */
+.l-quote{justify-content:center}
+.l-quote .q-wrap{max-width:64ch;margin:0 auto;text-align:left}
+.l-quote .q-mark{font-size:5rem;line-height:.7;color:var(--poppy-ll);font-weight:var(--fw-black);margin-bottom:var(--gap-s)}
+.l-quote .q-text{font-size:clamp(1.4rem,2.4vw,2.2rem);line-height:1.32;font-weight:var(--fw-light);color:var(--ink);
+  letter-spacing:var(--ls-tight)}
+.l-quote .q-text b{font-weight:var(--fw-semi)}
+.l-quote.has-bg .q-text{color:#fff}
+.l-quote .q-attr{margin-top:var(--gap-l);display:flex;align-items:center;gap:14px;
+  padding-top:var(--gap-m);border-top:1px solid var(--line)}
+.l-quote.has-bg .q-attr{border-color:rgba(255,255,255,.22)}
+.l-quote .q-who{font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--ink)}
+.l-quote.has-bg .q-who{color:#fff}
+.l-quote .q-role{font-size:var(--fs-small);color:var(--grey)}
+.l-quote.has-bg .q-role{color:rgba(255,255,255,.72)}
+.l-quote .q-logo{height:26px;width:auto;max-width:130px;object-fit:contain;margin-left:auto}
+
+/* ============ 8 · ARCHITECTURE DIAGRAM ============ */
+.l-architecture .ar-wrap{flex:1;display:flex;flex-direction:column;gap:var(--gap-s);min-height:0;justify-content:flex-start}
+.l-architecture .ar-row{display:grid;gap:1vw;align-items:stretch}
+.l-architecture .ar-row[data-cols="2"]{grid-template-columns:repeat(2,1fr)}
+.l-architecture .ar-row[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+.l-architecture .ar-row[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+.l-architecture .ar-box{padding:2.4vh 1.1vw;border-radius:var(--radius-s);border:1px solid var(--line);
+  background:var(--white);display:flex;flex-direction:column;gap:5px;min-height:0}
+.l-architecture .ar-box.accent{background:var(--poppy-bg);border-color:var(--poppy-ll)}
+.l-architecture .ar-box.muted{background:var(--panel-2);border-color:var(--line-2)}
+.l-architecture .ar-bt{font-size:var(--fs-small);font-weight:var(--fw-bold);color:var(--ink)}
+.l-architecture .ar-box.accent .ar-bt{color:var(--ctx)}
+.l-architecture .ar-bd{font-size:.82rem;color:var(--grey);line-height:1.42}
+.l-architecture .ar-band{padding:2.1vh 1.2vw;border-radius:var(--radius-s);background:var(--ink);color:#fff;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.l-architecture .ar-band .ar-bt{color:#fff}
+.l-architecture .ar-band .ar-bd{color:rgba(255,255,255,.72)}
+.l-architecture .ar-arrow{display:flex;align-items:center;justify-content:center;color:var(--poppy-l);height:2.2vh}
+.l-architecture .ar-arrow svg{width:20px;height:20px}
+.l-architecture .ar-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:var(--lgrey);font-size:.74rem;font-weight:var(--fw-semi);color:var(--grey)}
+.l-architecture .ar-band .ar-pill{background:rgba(255,255,255,.14);color:rgba(255,255,255,.9)}
+
+/* ============ 9 · TIMELINE ============ */
+.l-timeline .tl-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;gap:var(--gap-l)}
+.l-timeline .tl-rail{position:relative;display:grid;gap:1.2vw;padding-top:34px}
+.l-timeline .tl-rail::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line)}
+.l-timeline .tl-step{position:relative;display:flex;flex-direction:column;gap:6px}
+.l-timeline .tl-step::before{content:"";position:absolute;top:-27px;left:0;width:14px;height:14px;border-radius:50%;
+  background:var(--white);border:3px solid var(--ctx)}
+.l-timeline .tl-step.done::before{background:var(--ctx)}
+/* a step that is out of scope for the decision in front of the room. It
+   stays on the rail, because the point is that it exists and can be
+   asked for, not that it is being proposed today. The card itself goes
+   grey rather than the whole step going transparent: a faded card reads
+   as unfinished, a grey one reads as deliberate. */
+.l-timeline .tl-step.muted{background:var(--lgrey);border-color:var(--line-2);
+  box-shadow:none}
+.l-timeline .tl-step.muted .tl-t{color:var(--grey)}
+.l-timeline .tl-step.muted .tl-d,
+.l-timeline .tl-step.muted .tl-when{color:var(--grey-l)}
+.l-timeline .tl-step.muted::before{background:var(--white);border-color:var(--grey-l);border-style:dashed}
+.l-timeline .tl-when{font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ctx)}
+.l-timeline .tl-t{font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--ink)}
+.l-timeline .tl-d{font-size:var(--fs-small);color:var(--grey);line-height:1.45}
+.l-timeline .tl-gate{margin-top:var(--gap-s);display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  padding:6px 13px;border-radius:999px;background:var(--poppy-tint);color:var(--ctx);
+  font-size:var(--fs-small);font-weight:var(--fw-semi)}
+
+/* ============ 10 · TEAM ============ */
+.l-team .tm-grid{flex:1;display:grid;gap:1.2vw;align-content:start;max-height:62vh}
+.l-team .tm-grid[data-cols="2"]{grid-template-columns:repeat(2,1fr)}
+.l-team .tm-grid[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+.l-team .tm-grid[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+.l-team .tm-card{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:26vh;padding:3.1vh 1.2vw;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--white);text-align:center;align-items:center}
+.l-team .tm-av{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--lgrey)}
+.l-team .tm-av.initials{display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  font-weight:var(--fw-bold);color:var(--ctx);background:var(--poppy-tint)}
+.l-team .tm-n{font-size:var(--fs-body);font-weight:var(--fw-bold);color:var(--ink)}
+.l-team .tm-r{font-size:var(--fs-small);color:var(--ctx);font-weight:var(--fw-semi)}
+.l-team .tm-d{font-size:.82rem;color:var(--grey);line-height:1.45}
+.l-team .tm-side{margin-top:var(--gap-m);display:flex;gap:1.2vw}
+.l-team .tm-sideh{font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--grey-l);margin-bottom:var(--gap-s)}
+
+/* ============ 11 · APPROACH ============ */
+.l-approach .ap-body{flex:1;display:flex;flex-direction:column;gap:var(--gap-m);min-height:0;justify-content:center}
+.l-approach .ap-phases{display:grid;gap:.8vw;align-items:start;flex:1;min-height:0;max-height:64vh}
+.l-approach .ap-phase{display:flex;flex-direction:column;gap:8px;min-width:0}
+.l-approach .ap-ph{font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 10px;border-radius:6px;text-align:center}
+.l-approach .ap-phase[data-phase="define"] .ap-ph{background:var(--poppy-tint);color:var(--poppy-d)}
+.l-approach .ap-phase[data-phase="foundations"] .ap-ph{background:var(--aqua);color:#2f6f63}
+.l-approach .ap-phase[data-phase="build"] .ap-ph{background:var(--beige);color:#7a6432}
+.l-approach .ap-phase[data-phase="sustain"] .ap-ph{background:var(--lgrey);color:var(--grey)}
+.l-approach .ap-mods{display:flex;flex-direction:column;gap:6px;flex:1}
+.l-approach .ap-mod{display:flex;flex-direction:column;justify-content:center;min-height:5.6vh;
+  padding:1.7vh .8vw;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--white);
+  font-size:.84rem;line-height:1.35;color:var(--ink-soft);cursor:default;transition:.18s}
+.l-approach .ap-mod b{color:var(--ink);font-weight:var(--fw-bold)}
+.l-approach .ap-mod:hover{border-color:var(--ctx);box-shadow:var(--shadow-xs)}
+.l-approach .ap-mod .ap-desc{display:none;margin-top:5px;font-size:.76rem;color:var(--grey);line-height:1.4}
+.l-approach .ap-mod:hover .ap-desc{display:block}
+.l-approach .ap-gov{display:grid;gap:.8vw;padding:1.7vh 1vw;border-radius:var(--radius-s);background:var(--ink);color:#fff}
+.l-approach .ap-govi{font-size:.8rem;font-weight:var(--fw-semi);text-align:center}
+
+/* ============ 12 · SUCCESS CRITERIA ============ */
+.l-success-criteria .sc-list{flex:1;display:flex;flex-direction:column;gap:var(--gap-s);justify-content:flex-start;max-height:64vh}
+.l-success-criteria .sc-row{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;
+  padding:2.4vh 1.4vw;border-radius:var(--radius);border:1px solid var(--line);background:var(--white)}
+.l-success-criteria .sc-ic{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;
+  justify-content:center;background:var(--poppy-tint);color:var(--ctx)}
+.l-success-criteria .sc-ic svg{width:17px;height:17px}
+.l-success-criteria .sc-t{font-size:var(--fs-body);font-weight:var(--fw-semi);color:var(--ink)}
+.l-success-criteria .sc-d{font-size:var(--fs-small);color:var(--grey);margin-top:2px;line-height:1.45}
+.l-success-criteria .sc-m{font-size:var(--fs-small);font-weight:var(--fw-bold);color:var(--ctx);
+  padding:6px 13px;border-radius:999px;background:var(--poppy-tint);white-space:nowrap}
+.l-success-criteria .sc-note{margin-top:var(--gap-m);font-size:var(--fs-small);color:var(--grey);text-align:center}
+
+/* ============ 13 · INVESTMENT ============ */
+.l-investment .iv-wrap{flex:1;display:grid;gap:1.2vw;align-content:stretch;max-height:62vh}
+.l-investment .iv-wrap[data-cols="2"]{grid-template-columns:repeat(2,1fr)}
+.l-investment .iv-wrap[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+.l-investment .iv-card{display:flex;flex-direction:column;gap:10px;padding:2.6vh 1.4vw;border-radius:var(--radius);
+  border:1px solid var(--line);background:var(--white)}
+.l-investment .iv-card.accent{border-color:var(--poppy-ll);background:var(--poppy-bg)}
+.l-investment .iv-tag{font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ctx)}
+.l-investment .iv-n{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:var(--fw-light);color:var(--ink);line-height:1.05;
+  letter-spacing:-.02em}
+.l-investment .iv-n b{font-weight:var(--fw-bold)}
+.l-investment .iv-u{font-size:var(--fs-small);color:var(--grey)}
+.l-investment .iv-inc{display:flex;flex-direction:column;gap:7px;margin-top:var(--gap-s);
+  padding-top:var(--gap-s);border-top:1px solid var(--line)}
+.l-investment .iv-li{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-small);color:var(--ink-soft);line-height:1.45}
+.l-investment .iv-li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ctx);flex:none;margin-top:.5em}
+.l-investment .iv-note{margin-top:var(--gap-m);font-size:var(--fs-small);color:var(--grey);text-align:center}
+
+/* ============ 14 · NEXT STEPS ============ */
+.l-next-steps .ns-wrap{flex:1;display:grid;gap:1.4vw;align-content:stretch;max-height:60vh}
+.l-next-steps .ns-wrap[data-cols="2"]{grid-template-columns:repeat(2,1fr)}
+.l-next-steps .ns-wrap[data-cols="3"]{grid-template-columns:repeat(3,1fr)}
+.l-next-steps .ns-block{display:flex;flex-direction:column;gap:12px;padding:2.8vh 1.6vw;border-radius:var(--radius-lg);
+  border:1px solid var(--line);background:var(--white);cursor:pointer;transition:.22s var(--ease)}
+.l-next-steps .ns-block:hover,.l-next-steps .ns-block.on{border-color:var(--ctx);box-shadow:var(--shadow-s)}
+.l-next-steps .ns-tag{font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--grey-l)}
+.l-next-steps .ns-t{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:var(--fw-semi);color:var(--ink);line-height:1.2}
+.l-next-steps .ns-d{font-size:var(--fs-body);color:var(--grey);line-height:1.5}
+.l-next-steps .ns-li{position:relative;padding-left:15px;font-size:var(--fs-small);color:var(--ink-soft);line-height:1.45}
+.l-next-steps .ns-li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--ctx)}
+.l-next-steps .ns-foot{margin-top:auto;padding-top:var(--gap-s);border-top:1px solid var(--line);
+  font-size:var(--fs-small);font-weight:var(--fw-semi);color:var(--ctx)}
+
+/* ============ 15 · CLOSING ============ */
+.l-closing{justify-content:center}
+.l-closing .c-logos{display:flex;align-items:center;gap:18px;margin-bottom:var(--gap-l)}
+.l-closing .c-logos img{height:38px;width:auto;max-width:200px;object-fit:contain}
+.l-closing .c-logos .l-sep{width:1px;height:30px;background:rgba(255,255,255,.4)}
+.l-closing .l-h{max-width:20ch}
+.l-closing .c-sub{margin-top:var(--gap-m);font-size:var(--fs-lead);line-height:var(--lh-body);max-width:78ch}
+.l-closing .c-contact{margin-top:var(--gap-l);display:flex;gap:2.4vw;flex-wrap:wrap}
+.l-closing .c-p{display:flex;flex-direction:column;gap:2px}
+.l-closing .c-pn{font-size:var(--fs-body);font-weight:var(--fw-semi);color:#fff}
+.l-closing .c-pr{font-size:var(--fs-small);color:rgba(255,255,255,.7)}
+
+
+/* ============ OFFER DETAIL PANEL ============
+   Opened from the offering slide. Carries the content the source deck kept in
+   a JS table: the problem the offer answers, its three phases, four proof
+   points and the customers it has been run for. */
+.offx{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:6vh 6vw;background:rgba(28,28,30,.55);backdrop-filter:blur(3px)}
+.offx.on{display:flex}
+.offx-card{position:relative;width:min(78ch,100%);max-height:84vh;overflow:auto;
+  padding:4vh 2.6vw;border-radius:var(--radius-lg);background:var(--white);box-shadow:var(--shadow)}
+.offx-close{position:absolute;top:14px;right:18px;border:none;background:transparent;cursor:pointer;
+  font-size:1.6rem;line-height:1;color:var(--grey-l)}
+.offx-close:hover{color:var(--ctx)}
+.offx-head{display:flex;align-items:center;gap:16px;padding-bottom:var(--gap-s);
+  border-bottom:1px solid var(--line);margin-bottom:var(--gap-m)}
+.offx-ic{flex:none;width:44px;height:44px;border-radius:var(--radius-s);display:flex;align-items:center;
+  justify-content:center;background:var(--poppy-tint);color:var(--ctx)}
+.offx-ic svg{width:22px;height:22px}
+.offx-play{font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ctx)}
+.offx-name{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:var(--fw-semi);color:var(--ink);line-height:1.2}
+.offx-dur{margin-left:auto;flex:none;font-size:var(--fs-small);font-weight:var(--fw-semi);color:var(--grey);
+  padding:6px 13px;border-radius:999px;background:var(--lgrey)}
+.offx-prob{font-size:var(--fs-body);line-height:1.55;color:var(--ink-soft);margin-bottom:var(--gap-m)}
+.offx-prob b{color:var(--ink);font-weight:var(--fw-semi)}
+.offx-phases{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:var(--gap-m)}
+.offx-phase{display:flex;gap:13px;align-items:flex-start}
+.offx-pn{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--poppy-tint);color:var(--ctx);font-size:.72rem;font-weight:var(--fw-bold)}
+.offx-pt{font-size:var(--fs-small);line-height:1.5;color:var(--ink-soft)}
+.offx-pt b{color:var(--ink);font-weight:var(--fw-semi)}
+.offx-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:var(--gap-m)}
+.offx-stat{padding:1.6vh 1vw;border-radius:var(--radius-s);background:var(--panel);border:1px solid var(--line)}
+.offx-stat b{display:block;font-size:var(--fs-small);color:var(--ctx);font-weight:var(--fw-bold)}
+.offx-stat span{font-size:.74rem;color:var(--grey)}
+.offx-refs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:var(--gap-s);
+  border-top:1px solid var(--line)}
+.offx-rh{font-size:.66rem;font-weight:var(--fw-bold);letter-spacing:.08em;text-transform:uppercase;color:var(--grey-l)}
+body.print-mode .offx{display:none!important}
+
+/* ============================================================
+   16 · MOTION AND DENSITY
+   
+   Two problems this section fixes, both visible on any slide that
+   carries fewer items than its layout was drawn for.
+
+   DENSITY. Several wraps are flex:1 with justify-content:flex-start,
+   so the content hugs the heading and leaves the lower third of the
+   slide empty. Centring the content in the space it actually has
+   removes the hole without shrinking anything.
+
+   MOTION. The entrance animation is applied per block: a whole row of
+   boxes carries one .stag class, so eight boxes arrive as one slab.
+   Cascading the children of a wrap instead makes a diagram build,
+   a timeline draw and a list arrive in reading order. The parent's own
+   .stag animation is switched off wherever this applies, or the block
+   would rise once and every child again on top of it.
+   ============================================================ */
+
+/* ---------- density ----------
+   Centring the content only moves the hole from the bottom of the slide
+   to the middle of it. What removes it is letting the content grow into
+   the space: the rows of a diagram share the height between them, and a
+   timeline anchors its rail under the heading and its gate at the foot. */
+.l-architecture .ar-wrap{justify-content:stretch}
+.l-architecture .ar-row{flex:1}
+.l-architecture .ar-box{justify-content:center}
+/* A bare timeline is four short text columns on a wide canvas, which is
+   most of the empty space on that slide. Giving each step the same card
+   treatment the other layouts use lets the rail grow into the space and
+   matches the rest of the deck. The dot stays pinned to the rail line.
+   A card stretched past its content is worse than the gap it was meant
+   to fill, so these hug what they hold and the slide carries enough
+   content to be worth its canvas. */
+.l-timeline .tl-wrap{justify-content:center}
+.l-timeline .tl-rail{flex:0 0 auto;align-items:start;padding-top:40px}
+.l-timeline .tl-step{background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius-s);padding:3.2vh 1.3vw;gap:10px}
+.l-timeline .tl-step::before{top:-32px}
+.l-timeline .tl-d{font-size:var(--fs-body)}
+.l-timeline .tl-gate{align-self:flex-start}
+
+/* The two option cards are the ask. They were set at the same scale as a
+   supporting bullet list, which is why the slide read as thin. */
+.l-next-steps .ns-block{flex:0 0 auto;padding:3.6vh 1.9vw;gap:16px}
+.l-next-steps .ns-li{font-size:var(--fs-body)}
+
+/* The architecture note was sitting flush under the governance band. */
+.l-architecture .ar-note{margin-top:var(--gap-m)}
+.l-next-steps .ns-wrap{align-content:start;max-height:none}
+.l-big-number .bn-wrap{max-height:34vh}
+
+/* ---------- child cascade ---------- */
+.slide.active .ar-wrap,
+.slide.active .bn-wrap,
+.slide.active .ns-wrap,
+.slide.active .tl-rail,
+.slide.active .d-list,
+.slide.active .ag-list .ag-item,
+.slide.active .tc-wrap,
+.slide.active .ti-points,
+.slide.active .ap-phases{animation:none}
+
+.slide.active .ar-wrap>*,
+.slide.active .bn-wrap>*,
+.slide.active .ns-wrap>*,
+.slide.active .tl-rail>*,
+.slide.active .d-list>*,
+.slide.active .ag-list>.ag-item,
+.slide.active .tc-wrap>*,
+.slide.active .ti-points>*,
+.slide.active .ap-phases>*{animation:rise .55s var(--ease) both;animation-delay:var(--d,.2s)}
+
+.slide.active .ar-wrap>:nth-child(1),.slide.active .bn-wrap>:nth-child(1),
+.slide.active .ns-wrap>:nth-child(1),.slide.active .tl-rail>:nth-child(1),
+.slide.active .d-list>:nth-child(1),.slide.active .ag-list>.ag-item:nth-child(1),
+.slide.active .tc-wrap>:nth-child(1),.slide.active .ti-points>:nth-child(1),
+.slide.active .ap-phases>:nth-child(1){--d:.18s}
+
+.slide.active .ar-wrap>:nth-child(2),.slide.active .bn-wrap>:nth-child(2),
+.slide.active .ns-wrap>:nth-child(2),.slide.active .tl-rail>:nth-child(2),
+.slide.active .d-list>:nth-child(2),.slide.active .ag-list>.ag-item:nth-child(2),
+.slide.active .tc-wrap>:nth-child(2),.slide.active .ti-points>:nth-child(2),
+.slide.active .ap-phases>:nth-child(2){--d:.27s}
+
+.slide.active .ar-wrap>:nth-child(3),.slide.active .bn-wrap>:nth-child(3),
+.slide.active .ns-wrap>:nth-child(3),.slide.active .tl-rail>:nth-child(3),
+.slide.active .d-list>:nth-child(3),.slide.active .ag-list>.ag-item:nth-child(3),
+.slide.active .tc-wrap>:nth-child(3),.slide.active .ti-points>:nth-child(3),
+.slide.active .ap-phases>:nth-child(3){--d:.36s}
+
+.slide.active .ar-wrap>:nth-child(4),.slide.active .bn-wrap>:nth-child(4),
+.slide.active .ns-wrap>:nth-child(4),.slide.active .tl-rail>:nth-child(4),
+.slide.active .d-list>:nth-child(4),.slide.active .ag-list>.ag-item:nth-child(4),
+.slide.active .tc-wrap>:nth-child(4),.slide.active .ti-points>:nth-child(4),
+.slide.active .ap-phases>:nth-child(4){--d:.45s}
+
+.slide.active .ar-wrap>:nth-child(5),.slide.active .bn-wrap>:nth-child(5),
+.slide.active .ns-wrap>:nth-child(5),.slide.active .tl-rail>:nth-child(5),
+.slide.active .d-list>:nth-child(5),.slide.active .ag-list>.ag-item:nth-child(5),
+.slide.active .ti-points>:nth-child(5){--d:.54s}
+
+.slide.active .ar-wrap>:nth-child(n+6),.slide.active .d-list>:nth-child(n+6),
+.slide.active .ag-list>.ag-item:nth-child(n+6),
+.slide.active .ti-points>:nth-child(n+6){--d:.63s}
+
+/* A step reveal has to stay hidden until the presenter calls for it, so the
+   entrance cascade stands down wherever a .frag is in play. Without this the
+   cascade's `both` fill would paint the element in at full opacity and the
+   reveal would have nothing left to do. */
+.slide.active .ar-wrap>.frag,
+.slide.active .bn-wrap>.frag,
+.slide.active .ns-wrap>.frag,
+.slide.active .tl-rail>.frag,
+.slide.active .d-list>.frag{animation:none}
+
+/* ---------- accents that carry the eye ---------- */
+/* The rail draws itself left to right, so the dates read as a sequence
+   rather than as four columns that happen to share a line. */
+.slide.active.l-timeline .tl-rail::before{transform-origin:left center;
+  animation:rail .75s var(--ease) both;animation-delay:.16s}
+@keyframes rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* The arrows between architecture rows land after the row above them.
+   :not(.frag) on these, because an `animation: ... both` sets opacity at
+   the end of its fill and would paint a step reveal in before it is due. */
+.slide.active .ar-wrap>.ar-arrow:not(.frag){animation:arrow .5s var(--ease) both}
+@keyframes arrow{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* A big number is the one thing on its slide, so it scales in rather
+   than sliding. The count-up in nav.js runs on top of this. */
+.slide.active .bn-cell .bn-n{animation:pop .6s var(--ease) both;animation-delay:calc(var(--d,.2s) + .1s)}
+
+/* The dark governance band is the punchline of the architecture slide. */
+.slide.active .ar-wrap>.ar-band:not(.frag){animation:rise .6s var(--ease) both;animation-delay:calc(var(--d,.2s) + .06s)}
+
+@media (prefers-reduced-motion:reduce){
+  .slide.active .ar-wrap>*,.slide.active .bn-wrap>*,.slide.active .ns-wrap>*,
+  .slide.active .tl-rail>*,.slide.active .d-list>*,.slide.active .ag-list>.ag-item,
+  .slide.active .tc-wrap>*,.slide.active .ti-points>*,.slide.active .ap-phases>*,
+  .slide.active .bn-cell .bn-n,.slide.active.l-timeline .tl-rail::before{
+    animation:none!important;opacity:1!important;transform:none!important}
+}
+body.print-mode .ar-wrap>*,body.print-mode .bn-wrap>*,body.print-mode .ns-wrap>*,
+body.print-mode .tl-rail>*,body.print-mode .d-list>*,body.print-mode .ag-item,
+body.print-mode .tc-wrap>*,body.print-mode .ti-points>*,body.print-mode .ap-phases>*{
+  animation:none!important;opacity:1!important;transform:none!important}
+
+/* A two-column slide sat in the top half with the note halfway up and a
+   third of the canvas empty under it. The columns keep hugging what they
+   hold, which is the rule the density pass set, and the free height goes
+   to the wrap instead: cards centred in the space they have, note at the
+   foot where a footnote belongs. */
+.l-two-column .tc-wrap{flex:1;align-content:center}
+.l-two-column .tc-note{margin-top:auto}
+
+/* Reference chips. A mark that spells the name shows alone; the rest keep
+   their name beside them. A missing file falls back to the name as text, so
+   the wall never shows a gap. */
+.ref-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:9px;
+  background:var(--white);border:1px solid var(--line);font-size:.66rem;color:var(--grey);
+  min-width:0;justify-content:center}
+.ref-chip img{height:17px;width:auto;max-width:76px;object-fit:contain;filter:grayscale(1);opacity:.72;transition:.2s}
+.ref-chip:hover img{filter:none;opacity:1}
+.ref-chip.mark{padding:6px 12px}
+.ref-chip.mark img{height:19px;max-width:92px}
+.ref-chip.no-logo{font-weight:var(--fw-semi);color:var(--ink-soft)}
+.pd-wall .ref-chip{width:100%}

@@ -1,0 +1,40 @@
+/* Moment 5, trust grows: the four phases from the briefing on one rising
+   line, low at the start and growing step by step, under the journey band.
+   The band is cropped so every figure is whole (heads and feet); the fade
+   only touches the empty margin. Stops sit under the four stations. */
+.l-im-phases .ps-band{position:absolute;left:6rem;right:6rem;top:12.8rem;height:16.4rem;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 .8rem,#000 calc(100% - .8rem),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 .8rem,#000 calc(100% - .8rem),transparent 100%)}
+.l-im-phases .ps-band img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.l-im-phases .ps-trust{position:absolute;left:6rem;right:6rem;top:32.2rem;height:9.4rem}
+.l-im-phases .ps-curve{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.l-im-phases .ps-area{fill:var(--poppy-ll);fill-opacity:.55}
+.l-im-phases .ps-line{fill:none;stroke:var(--poppy);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.l-im-phases .ps-tl{position:absolute;left:0;top:calc(150 / 180 * 100% - 2.8rem);font-size:.7rem;font-weight:var(--fw-semi);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.l-im-phases .ps-stop{position:absolute;width:2.4rem;height:2.4rem;margin:-1.2rem 0 0 -1.2rem;border-radius:50%;border:2px solid var(--poppy);
+  background:#fff;color:var(--poppy);display:flex;align-items:center;justify-content:center}
+.l-im-phases .ps-num{font-size:.95rem;font-weight:var(--fw-med)}
+.l-im-phases .ps-stop.s04{background:var(--poppy);color:#fff}
+.l-im-phases .ps-stop.s01{left:14.5%;top:calc(145 / 180 * 100%)}
+.l-im-phases .ps-stop.s02{left:40.5%;top:calc(110.8 / 180 * 100%)}
+.l-im-phases .ps-stop.s03{left:61%;top:calc(69.7 / 180 * 100%)}
+.l-im-phases .ps-stop.s04{left:85%;top:calc(31.4 / 180 * 100%)}
+.l-im-phases .ps-phases{position:absolute;left:6rem;right:6rem;top:43.2rem;height:7rem}
+.l-im-phases .ps-ph{position:absolute;top:0;width:16rem;margin-left:-8rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.l-im-phases .ps-ph.p01{left:14.5%}.l-im-phases .ps-ph.p02{left:40.5%}.l-im-phases .ps-ph.p03{left:61%}.l-im-phases .ps-ph.p04{left:85%}
+.l-im-phases .ps-t{font-size:1.2rem;line-height:1.15;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-phases .ps-dd{margin-top:.4rem;font-size:.8rem;line-height:1.4;font-weight:var(--fw-reg);color:var(--ink)}
+.l-im-phases .ps-dd b{font-weight:var(--fw-semi)}
+.l-im-phases .ps-note{position:absolute;left:6rem;right:6rem;bottom:4.4rem;text-align:center;font-size:1.25rem;font-weight:var(--fw-light);color:var(--ink)}
+.l-im-phases .ps-note b{font-weight:var(--fw-med)}
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-im-phases .ps-curve{animation:ps-reveal 1.8s var(--ease-draw) .3s both}
+  .slide.active.l-im-phases .ps-area{animation:im-fade 1.2s ease .8s both}
+}
+@keyframes ps-reveal{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+
+/* the PDF: white overlays instead of the masks (see the print notes in base.css) */
+body.print-mode .l-im-phases .ps-band{-webkit-mask-image:none;mask-image:none}
+body.print-mode .l-im-phases .ps-band::after{content:"";position:absolute;inset:-2px;z-index:1;
+  background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) .8rem,rgba(255,255,255,0) calc(100% - .8rem),#fff 100%)}

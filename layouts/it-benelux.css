@@ -1,0 +1,43 @@
+/* The entity in the Benelux: the community in numbers on the left; on the
+   right the map, the three offices in Red Poppy, the nearshore team in
+   Serbia in Poppy Light and one dashed line between them. The map is the
+   EMEA map of the first client deck, cropped (assets/maps/benelux-nearshore.svg). */
+.l-it-benelux .im-head{right:50%}
+.l-it-benelux .im-head .im-lead{margin-top:1rem}
+.l-it-benelux .bx-copy{position:absolute;left:6rem;width:38rem;top:19.6rem;bottom:5rem;display:flex;flex-direction:column}
+.l-it-benelux .bx-big{display:flex;align-items:baseline;gap:1rem}
+.l-it-benelux .bx-big .n{font-size:5.6rem;line-height:1;font-weight:var(--fw-light);letter-spacing:-.03em;color:var(--poppy);font-variant-numeric:tabular-nums}
+.l-it-benelux .bx-big .bx-u{font-size:1.45rem;font-weight:var(--fw-light);color:var(--ink)}
+.l-it-benelux .bx-rows{margin-top:1.4rem;display:flex;flex-direction:column}
+.l-it-benelux .bx-row{display:grid;grid-template-columns:5.4rem 1fr auto;align-items:baseline;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.l-it-benelux .bx-row b{font-size:1.5rem;font-weight:var(--fw-light);color:var(--ink);font-variant-numeric:tabular-nums}
+.l-it-benelux .bx-row span{font-size:1.1rem;color:var(--ink)}
+.l-it-benelux .bx-row em{font-style:normal;font-size:.75rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.l-it-benelux .bx-row.near em{color:var(--poppy)}
+.l-it-benelux .bx-badges{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.l-it-benelux .bx-badge{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--radius)}
+.l-it-benelux .bx-badge b{display:block;font-size:2.1rem;line-height:1;font-weight:var(--fw-light);color:var(--ink)}
+.l-it-benelux .bx-badge span{display:block;margin-top:.25rem;font-size:.85rem;color:var(--ink)}
+
+.l-it-benelux .bx-media{position:absolute;left:50rem;right:3rem;top:8.4rem;bottom:3.6rem;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.l-it-benelux .bx-map{width:100%;height:100%;overflow:hidden}
+.l-it-benelux .bx-land{fill:#EFEEEE;stroke:#fff;stroke-width:.8}
+.l-it-benelux .bx-bene{fill:var(--poppy);stroke:#fff;stroke-width:.8}
+.l-it-benelux .bx-near{fill:var(--poppy-l);stroke:#fff;stroke-width:.8}
+.l-it-benelux .bx-link{fill:none;stroke:var(--poppy);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.012 .012}
+.l-it-benelux .bx-dot{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.l-it-benelux .bx-dot.near{stroke:var(--poppy)}
+.l-it-benelux .bx-lab{font-size:9.5px;font-weight:var(--fw-semi);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.l-it-benelux .bx-lab.near{fill:var(--poppy)}
+.l-it-benelux .bx-tag{font-size:7.5px;font-weight:var(--fw-semi);letter-spacing:.1em;text-transform:uppercase;fill:var(--poppy);
+  paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-it-benelux .bx-link,.slide.active.l-it-benelux .bx-tag{animation:im-fade .8s ease .9s both}
+  .slide.active.l-it-benelux .bx-near,.slide.active.l-it-benelux .bx-dot.near,.slide.active.l-it-benelux .bx-lab.near{animation:im-fade .6s ease 1.3s both}
+}
+
+/* the PDF: a white overlay instead of the mask (see the print notes in base.css) */
+body.print-mode .l-it-benelux .bx-media{-webkit-mask-image:none;mask-image:none}
+body.print-mode .l-it-benelux .bx-media::after{content:"";position:absolute;inset:-2px;z-index:1;
+  background:radial-gradient(ellipse 72% 70% at 50% 50%,rgba(255,255,255,0) 62%,#fff 100%)}

@@ -1,0 +1,21 @@
+/* Agenda: the chapters of the modules that are on, with their minutes,
+   filled by the engine ([data-agenda]) so it always matches the deck that
+   is shown. A photograph on the right, as on the dividers. */
+.l-it-agenda .im-head{right:52%}
+.l-it-agenda .ag-list{position:absolute;left:6rem;width:39rem;top:17.4rem;list-style:none;display:flex;flex-direction:column}
+.l-it-agenda .ag-i+.ag-i{border-top:1px solid var(--line)}
+.l-it-agenda .ag-b{width:100%;display:grid;grid-template-columns:4.6rem 1fr auto;align-items:baseline;gap:1rem;padding:1.15rem 0;
+  border:none;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.l-it-agenda .ag-n{font-size:1.7rem;font-weight:var(--fw-light);color:var(--poppy);font-variant-numeric:tabular-nums}
+.l-it-agenda .ag-t{font-size:1.6rem;font-weight:var(--fw-light);letter-spacing:var(--ls-tight);color:var(--ink)}
+.l-it-agenda .ag-b:hover .ag-t{color:var(--poppy)}
+.l-it-agenda .ag-m{font-size:.85rem;font-weight:var(--fw-med);color:var(--grey);font-variant-numeric:tabular-nums}
+.l-it-agenda .ag-img{position:absolute;left:52%;right:0;top:0;bottom:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8rem),linear-gradient(180deg,transparent 0,transparent 4.5rem,#000 12rem);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 8rem),linear-gradient(180deg,transparent 0,transparent 4.5rem,#000 12rem);mask-composite:intersect}
+.l-it-agenda .ag-img img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+
+/* the PDF: white overlays instead of the masks (see the print notes in base.css) */
+body.print-mode .l-it-agenda .ag-img{-webkit-mask-image:none;mask-image:none}
+body.print-mode .l-it-agenda .ag-img::after{content:"";position:absolute;inset:-2px;z-index:1;
+  background:linear-gradient(90deg,#fff 0,rgba(255,255,255,0) 8rem),linear-gradient(180deg,#fff 0,#fff 4.5rem,rgba(255,255,255,0) 12rem)}

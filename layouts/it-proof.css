@@ -1,0 +1,24 @@
+/* A proof in numbers: the before and after as one big line, what happened
+   minute by minute on the left, the shift as a small table on the right,
+   and the outcome as the one line the slide ends on. */
+.l-it-proof .im-head .im-lead{margin-top:1rem}
+.l-it-proof .pf-big{position:absolute;left:6rem;top:17.8rem;display:flex;align-items:baseline;gap:1.2rem}
+.l-it-proof .pf-big b{font-size:4rem;line-height:1;font-weight:var(--fw-light);letter-spacing:-.03em;color:#B4B3AF}
+.l-it-proof .pf-big b.to{color:var(--poppy)}
+.l-it-proof .pf-big i{font-style:normal;font-size:2.4rem;color:var(--poppy-l)}
+.l-it-proof .pf-tl{position:absolute;left:6rem;width:41rem;top:24.4rem;display:flex;flex-direction:column}
+.l-it-proof .pf-st{display:grid;grid-template-columns:5.6rem 1fr;gap:1.2rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.l-it-proof .pf-st time{font-size:1.5rem;line-height:1.1;font-weight:var(--fw-light);color:var(--poppy);font-variant-numeric:tabular-nums}
+.l-it-proof .pf-st b{display:block;font-size:1.08rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-proof .pf-st b em{font-style:normal;font-weight:var(--fw-reg);font-size:.85rem;color:var(--grey);margin-left:.4rem}
+.l-it-proof .pf-st p{margin-top:.25rem;font-size:.9rem;line-height:1.45;color:var(--ink)}
+.l-it-proof .pf-tab{position:absolute;left:51rem;right:6rem;top:17.8rem;display:grid;grid-template-columns:9rem 1fr 1fr;border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden}
+.l-it-proof .pf-tab>*{padding:.85rem 1.1rem;font-size:.92rem;line-height:1.35;color:var(--ink);border-top:1px solid var(--line)}
+.l-it-proof .pf-tab .h{border-top:none;font-size:.68rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey);background:var(--lgrey)}
+.l-it-proof .pf-tab .h.gov{color:#fff;background:var(--poppy)}
+.l-it-proof .pf-tab .k{font-weight:var(--fw-semi)}
+.l-it-proof .pf-tab .old{color:var(--grey)}
+.l-it-proof .pf-tab .new{background:var(--poppy-bg);font-weight:var(--fw-med)}
+.l-it-proof .pf-out{position:absolute;left:51rem;right:6rem;top:38.6rem}
+.l-it-proof .pf-out .c-stmt{font-size:1.25rem}

@@ -1,0 +1,46 @@
+<!-- Base client deck, slide 2: who you meet today. Nothing to edit here: the people come from the deck file
+     ("people", ids in people.json, with fields to override for one meeting) and are written by build.py into
+     {{people_cards}}, {{people_leads}} and {{people_steps}}. Killian is always first, as Director of Devoteam
+     Innovative Tech Belgium (his rule, 16 November 2026). The same list feeds the next-step slide, with contacts.
+     vars.team_lead replaces the line under the title. → or a click lights one person and shows their line;
+     Esc or a click beside the cards goes back. The PDF shows them all. -->
+<section class="slide" data-name="Who you meet today" data-layout="im-people" data-min="2" data-says="{{team_says|Who is here from Devoteam, and what to call each of us for.}}">
+<div class="im-head">
+  <div class="im-eyebrow rise" style="--d:0s">Today with you</div>
+  <h1 class="im-title rise" style="--d:.08s">Who You <span class="gr">Meet Today</span></h1>
+  <div class="pp-lead rise" style="--d:.16s">
+    <p class="im-lead pp-l0">{{team_lead|One contact for each topic, so you always know who to call.}}</p>
+    {{people_leads}}
+  </div>
+</div>
+<div class="pp-stage fit">{{people_cards}}</div>
+{{people_steps}}
+<script>
+/* Each → step (the empty .frag markers) lights the next person and shows their line in place of the lead;
+   a click on a card does the same, a click beside the cards or Esc goes back to all of them. */
+(function(){
+  var slide = document.currentScript.closest('.slide'); if(!slide) return;
+  var stage = slide.querySelector('.pp-stage'), lead = slide.querySelector('.pp-lead');
+  var steps = [].slice.call(slide.querySelectorAll('.pp-step')), cur = 0;
+  function show(k){
+    cur = k;
+    [stage, lead].forEach(function(el){ if(k) el.dataset.cur = k; else delete el.dataset.cur; });
+    stage.querySelectorAll('.pp-card').forEach(function(c){ c.classList.toggle('on', +c.dataset.p === k); });
+  }
+  function sync(){ show(steps.filter(function(m){ return m.classList.contains('shown'); }).length); }
+  var mo = new MutationObserver(sync);
+  steps.forEach(function(m){ mo.observe(m, {attributes: true, attributeFilter: ['class']}); });
+  function pick(k){ if(window.Deck && Deck.frag) Deck.frag(k); else show(k); }
+  slide.addEventListener('click', function(e){
+    if(!slide.classList.contains('active') || e.target.closest('#bar,.s-notes')) return;
+    var c = e.target.closest('.pp-card');
+    pick(c && +c.dataset.p !== cur ? +c.dataset.p : 0);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && cur && slide.classList.contains('active')){ e.stopPropagation(); e.preventDefault(); pick(0); }
+  }, true);
+})();
+</script>
+
+<aside class="s-notes" hidden><p>About 2 minutes, before anything about Devoteam: who is here for us.</p><p>Press → to light each of us in turn, or click a card; Esc shows everyone again. {{people_notes}}</p><p>Then hand over: ask around the table for names, roles and what they want from this meeting, and note it for the next step.</p></aside>
+</section>

@@ -1,0 +1,68 @@
+<!-- Kit · team. Who is in the meeting for us: two to four people, as many cards as you write (the
+     im-people layout). Each card: a tag, a portrait (<img src="assets/people/firstname-lastname.jpg">;
+     without one, the initials), the name, the role, the entity and what to call them for.
+     Each → lights one person and shows their line (.pp-l, data-p 1 to 4) in place of the lead;
+     keep one empty .pp-step marker per person. A click on a card does the same, Esc goes back.
+     Portraits as rounded squares, in colour, never in circles. Rewrite, then remove data-sample. -->
+<section class="slide" data-name="Team" data-layout="im-people" data-min="2" data-says="Who is here for us today, and what to call each of us for." data-sample>
+<div class="im-head">
+  <div class="im-eyebrow rise" style="--d:0s">Today with you</div>
+  <h1 class="im-title rise" style="--d:.08s">Who You <span class="gr">Meet Today</span></h1>
+  <div class="pp-lead rise" style="--d:.16s">
+    <p class="im-lead pp-l0">One sentence on the team: who covers what, so they know who to call.</p>
+    <p class="im-lead pp-l" data-p="1">Person one's line: what they do, and what it means for you.</p>
+    <p class="im-lead pp-l" data-p="2">Person two's line: what they do, and what it means for you.</p>
+    <p class="im-lead pp-l" data-p="3">Person three's line: what they do, and what it means for you.</p>
+  </div>
+</div>
+<div class="pp-stage">
+  <div class="pp-card rise" style="--d:.3s" data-p="1">
+    <span class="pp-k">Partnership</span>
+    <span class="pp-ph">NS</span>
+    <div class="pp-name">Name Surname</div><div class="pp-role">Role</div><div class="pp-org">Devoteam entity</div>
+    <div class="pp-for"><div class="c-k">Your contact for</div><div class="pp-pts"><span>A first topic</span><span>A second topic</span><span>A third topic</span></div></div>
+  </div>
+  <div class="pp-card rise" style="--d:.42s" data-p="2">
+    <span class="pp-k">Delivery</span>
+    <span class="pp-ph">NS</span>
+    <div class="pp-name">Name Surname</div><div class="pp-role">Role</div><div class="pp-org">Devoteam entity</div>
+    <div class="pp-for"><div class="c-k">Your contact for</div><div class="pp-pts"><span>A first topic</span><span>A second topic</span><span>A third topic</span></div></div>
+  </div>
+  <div class="pp-card rise" style="--d:.54s" data-p="3">
+    <span class="pp-k">Sales</span>
+    <span class="pp-ph">NS</span>
+    <div class="pp-name">Name Surname</div><div class="pp-role">Role</div><div class="pp-org">Devoteam entity</div>
+    <div class="pp-for"><div class="c-k">Your contact for</div><div class="pp-pts"><span>A first topic</span><span>A second topic</span><span>A third topic</span></div></div>
+  </div>
+</div>
+<span class="frag pp-step" data-fo="1"></span><span class="frag pp-step" data-fo="2"></span><span class="frag pp-step" data-fo="3"></span>
+<script>
+/* Each → step (the empty .pp-step markers) lights the next person and shows their line in
+   place of the lead; a click on a card does the same, a click beside the cards or Esc goes
+   back to everyone. */
+(function(){
+  var slide = document.currentScript.closest('.slide'); if(!slide) return;
+  var stage = slide.querySelector('.pp-stage'), lead = slide.querySelector('.pp-lead');
+  var steps = [].slice.call(slide.querySelectorAll('.pp-step')), cur = 0;
+  function show(k){
+    cur = k;
+    [stage, lead].forEach(function(el){ if(k) el.dataset.cur = k; else delete el.dataset.cur; });
+    stage.querySelectorAll('.pp-card').forEach(function(c){ c.classList.toggle('on', +c.dataset.p === k); });
+  }
+  function sync(){ show(steps.filter(function(m){ return m.classList.contains('shown'); }).length); }
+  var mo = new MutationObserver(sync);
+  steps.forEach(function(m){ mo.observe(m, {attributes: true, attributeFilter: ['class']}); });
+  function pick(k){ if(window.Deck && Deck.frag) Deck.frag(k); else show(k); }
+  slide.addEventListener('click', function(e){
+    if(!slide.classList.contains('active') || e.target.closest('#bar,.s-notes')) return;
+    var c = e.target.closest('.pp-card');
+    pick(c && +c.dataset.p !== cur ? +c.dataset.p : 0);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && cur && slide.classList.contains('active')){ e.stopPropagation(); e.preventDefault(); pick(0); }
+  }, true);
+})();
+</script>
+
+<aside class="s-notes" hidden><p>About 2 minutes. Press → to light each person in turn, or click a card; Esc shows everyone again. Each says one sentence on their role.</p><p>Then ask the other side for their names, roles and what they want from the meeting.</p></aside>
+</section>

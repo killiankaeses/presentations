@@ -1,0 +1,10 @@
+/* Kit · statement. One sentence, large, on white: the slide that says the
+   point of a section. Light with the key words in Medium Red Poppy (the
+   brand's dynamic hierarchy), an eyebrow above and one line of context under. */
+.l-kit-statement .ks-copy{position:absolute;left:6rem;right:16rem;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.l-kit-statement .ks-h{margin-top:1.6rem;font-size:4.2rem;line-height:1.12;letter-spacing:var(--ls-tight);font-weight:var(--fw-light);
+  color:var(--ink);text-wrap:balance;max-width:30ch}
+.l-kit-statement .ks-h .gr{font-weight:var(--fw-med);color:var(--poppy)}
+.l-kit-statement .ks-sub{margin-top:2.2rem;padding-left:1.4rem;border-left:.25rem solid var(--poppy);font-size:1.3rem;line-height:1.45;
+  font-weight:var(--fw-light);color:var(--ink);max-width:56ch}
+.l-kit-statement .ks-sub:empty{display:none}

@@ -1,0 +1,17 @@
+/* A closed loop: four steps left to right with arrows between them, a
+   return line under them that brings the results back to the start, and
+   the story it changes, in a quiet field at the bottom. */
+.l-it-loop .im-head .im-lead{margin-top:1rem}
+.l-it-loop .lp-row{position:absolute;left:6rem;right:6rem;top:17.8rem;height:15.4rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2.8rem}
+.l-it-loop .lp-s{position:relative;display:flex;flex-direction:column;gap:.55rem;padding:1.4rem 1.6rem;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff}
+.l-it-loop .lp-s:not(:last-child)::after{content:"\2192";position:absolute;right:-2.1rem;top:50%;margin-top:-1rem;font-size:1.5rem;line-height:2rem;color:var(--poppy)}
+.l-it-loop .lp-top{display:flex;align-items:center;gap:.8rem}
+.l-it-loop .lp-s b{font-size:1.3rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-loop .lp-s p{font-size:.92rem;line-height:1.45;color:var(--ink)}
+.l-it-loop .lp-back{position:absolute;left:calc(6rem + 9%);right:calc(6rem + 9%);top:33.2rem;height:2.2rem;border:2px solid var(--poppy-l);
+  border-top:none;border-radius:0 0 1.2rem 1.2rem}
+.l-it-loop .lp-back::before{content:"";position:absolute;left:-7px;top:-8px;border:6px solid transparent;border-bottom:9px solid var(--poppy-l);border-top:0}
+.l-it-loop .lp-note{position:absolute;left:6rem;right:6rem;top:36.2rem;text-align:center;font-size:.95rem;line-height:1.45;color:var(--ink)}
+.l-it-loop .lp-story{position:absolute;left:6rem;right:6rem;top:40.4rem;padding:1.2rem 1.8rem;border-radius:var(--radius);background:var(--lgrey);
+  font-size:1.05rem;line-height:1.5;font-weight:var(--fw-light);color:var(--ink)}
+.l-it-loop .lp-story b{font-weight:var(--fw-med);color:var(--poppy)}

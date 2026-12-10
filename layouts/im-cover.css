@@ -1,0 +1,34 @@
+/* Cover: the illustration full bleed, its focus on the left; a white veil
+   only where the title sits, on the right. The duo bar sits inline before
+   "Client x Devoteam", so the words label the two colours. The tagline is a
+   small Bold Red Poppy sign-off at the foot of the text column (brand p26). */
+.l-im-cover .cv-img{position:absolute;inset:0;clip-path:inset(0)}
+
+.l-im-cover .cv-veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.84) 56%,#fff 72%)}
+.l-im-cover .cv-copy{position:absolute;left:52rem;right:6rem;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.l-im-cover .cv-h{font-size:4.6rem;line-height:1.06;letter-spacing:var(--ls-tight);font-weight:var(--fw-light);color:var(--ink);
+  text-wrap:balance}
+.l-im-cover .cv-h .gr{font-weight:var(--fw-med);color:var(--poppy)}
+.l-im-cover .cv-meta{margin-top:2.4rem;display:flex;align-items:center;gap:.9rem;font-size:1.1rem;font-weight:var(--fw-med);color:var(--grey)}
+.l-im-cover .cv-meta .duo>span>i{width:2rem}
+.l-im-cover .cv-meta .sep{color:var(--poppy-l);margin:0 .35em}
+.l-im-cover .s-foot{display:none}
+/* logos at 2x the content slides */
+.l-im-cover .s-logos-tr{top:2rem;gap:2rem}
+.l-im-cover .s-logos-tr .l-dev{height:2.8rem}
+.l-im-cover .s-logos-tr .l-cli{height:calc(var(--cli-h,3.2rem) * 1.40625)}
+.l-im-cover .s-logos-tr .l-sep{height:3rem}
+.l-im-cover .cv-tag{position:absolute;left:52rem;bottom:3.4rem;font-size:.85rem;font-weight:var(--fw-bold);color:var(--poppy)}
+
+/* A cover with a plain photograph instead of the framed phone: the photo
+   fills the slide, its subject on the left, under the same white veil. */
+.l-im-cover .cv-photo>img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,30% 50%)}
+
+/* The kit cover (modules/kit/cover): a small line above the title, a
+   subtitle under it and the presenters under the deck line, each from the
+   deck's vars and left out when empty. */
+.l-im-cover .cv-kick{margin-bottom:1.6rem}
+.l-im-cover .cv-sub{margin-top:1.6rem;font-size:1.45rem;line-height:1.4;font-weight:var(--fw-light);color:var(--ink);max-width:34ch}
+.l-im-cover .cv-who{margin-top:1rem;font-size:1rem;line-height:1.4;font-weight:var(--fw-light);color:var(--ink)}
+.l-im-cover :is(.cv-kick,.cv-sub,.cv-who):empty{display:none}

@@ -1,0 +1,18 @@
+<!-- Kit · closing. Nothing to edit here: everything comes from the deck file (decks/<deck>.json, "vars").
+       closing_title  default "Thank You"; "Questions?" works too
+       closing_sub    a line under it: a contact, or the date of the next meeting
+       closing_img    the photo on the right (default: the cover's photo), closing_pos its focus
+       closing_crop   "top-fade" (default) fades the photo under the logos; "drop" starts it below them,
+                      for a photo with heads or hats at its top edge
+       closing_says, closing_notes   the message and the speaker notes -->
+<section class="slide" data-name="Closing" data-layout="im-closing" data-min="1" data-says="{{closing_says|Thank you, the one thing to remember, and what happens next.}}">
+<div class="cl-img {{closing_crop|top-fade}} fade" style="--d:.1s;--pos:{{closing_pos|50% 50%}}"><img src="{{closing_img|assets/img/light-trail-dusk.jpg}}" alt=""></div>
+<div class="cl-copy">
+  <div class="duo rise" style="--d:.1s" aria-hidden="true"><span class="c"><i></i></span><span class="d"><i></i></span></div>
+  <h1 class="cl-h rise" style="--d:.2s">{{closing_title|Thank You}}</h1>
+  <p class="cl-sub rise" style="--d:.3s">{{closing_sub|}}</p>
+  <p class="cl-tag rise" style="--d:.4s">{{tagline|Building Agents of Change}}</p>
+</div>
+
+<aside class="s-notes" hidden><p>{{closing_notes|About 1 minute. Thank them. Repeat the one thing to remember, then the next step: what, who and by when.}}</p></aside>
+</section>

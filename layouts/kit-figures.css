@@ -1,0 +1,19 @@
+/* Kit · figures. Two to four key figures in hairline tiles on one row:
+   the number large in Light (proportional figures), what it counts, and a
+   short line in Red Poppy. A scorecard tile adds a state (kt-st), a meter
+   toward its target and the target under it. */
+.l-kit-figures .kf-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.2rem;align-items:stretch}
+.l-kit-figures .kf-tile{display:flex;flex-direction:column;gap:.6rem;padding:2.5rem 2.4rem 2.6rem;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius-lg)}
+.l-kit-figures .kf-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:1.2rem;margin-bottom:.6rem}
+.l-kit-figures .kf-n{font-size:5.4rem;line-height:1;letter-spacing:-.03em;font-weight:var(--fw-light);color:var(--ink)}
+.l-kit-figures .kf-n small{font-size:.45em;letter-spacing:0;margin-left:.15em;font-weight:var(--fw-light)}
+.l-kit-figures .kf-l{margin-top:.6rem;font-size:1.35rem;line-height:1.3;font-weight:var(--fw-reg);color:var(--ink)}
+.l-kit-figures .kf-s{font-size:1.05rem;line-height:1.35;font-weight:var(--fw-med);color:var(--poppy)}
+.l-kit-figures .kf-tile .kt-meter{margin-top:auto;padding-top:0}
+.l-kit-figures .kf-goal{display:flex;justify-content:space-between;gap:1rem;margin-top:.8rem;font-size:.95rem;color:var(--grey)}
+.l-kit-figures .kf-goal b{font-weight:var(--fw-semi);color:var(--ink);font-variant-numeric:tabular-nums}
+.l-kit-figures .kf-tile:has(.kt-meter) .kf-s{margin-bottom:1.6rem}
+.l-kit-figures .kf-foot{margin-top:2.4rem}
+/* the tiles sit in the middle of the space under the title, not at its top */
+.l-kit-figures .kt-body{justify-content:center;padding-bottom:3rem}

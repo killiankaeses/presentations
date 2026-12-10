@@ -1,0 +1,126 @@
+/* Eight domains, quieter than the template ring: a thin circle, eight light
+   nodes with line icons, Data & AI as the one focal point in Red Poppy. The
+   brandmark hub is left out (brand p11: never the brandmark alone on a
+   slide). The ring stays clickable: a node opens its detail card.
+   Positions come from theme/nav.js; this file is everything else. The
+   template's thread and delivery pills are hidden; the threads are one quiet
+   line in the copy. */
+.l-im-domains .dm-copy{position:absolute;left:6rem;top:5.6rem;width:31rem}
+.l-im-domains .im-eyebrow{margin-bottom:1rem}
+.l-im-domains .im-lead{margin-top:1.6rem;max-width:33ch}
+.l-im-domains .dm-threads{margin-top:2.4rem;width:24rem;padding-top:1.2rem;border-top:1px solid var(--line);
+  font-size:1rem;line-height:1.45;color:var(--ink)}
+.l-im-domains .dm-threads b{font-weight:var(--fw-semi)}
+
+.l-im-domains .dm-ring{position:absolute;left:6rem;right:6rem;top:4.4rem;bottom:3.2rem}
+.l-im-domains .d4-body{position:absolute;inset:0;display:flex;flex-direction:column}
+.l-im-domains .dom-fallback{display:none}
+/* the three threads and the four ways we deliver, back under the ring */
+.l-im-domains .d4-bars{flex:none;display:flex;flex-direction:column;margin-top:.6rem}
+.l-im-domains .d4-row{display:grid;grid-template-columns:11rem 1fr;align-items:center;gap:2rem;padding:.75rem 0}
+.l-im-domains .d4-row+.d4-row{border-top:1px solid var(--line)}
+.l-im-domains .d4-row .rl{font-size:.65rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey);line-height:1.35}
+.l-im-domains .rpills{display:flex;gap:1.2rem}
+.l-im-domains .rpill{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-family:inherit;font-size:.95rem;
+  font-weight:var(--fw-med);border-radius:999px;padding:.55rem .9rem;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  transition:border-color .2s,color .2s}
+.l-im-domains .rpill:hover,.l-im-domains .rpill.sel{border-color:var(--poppy);color:var(--poppy)}
+.l-im-domains .rpill .ci{display:inline-flex}
+.l-im-domains .rpill .ci svg{width:1rem;height:1rem;stroke-width:1.6}
+.l-im-domains .rpill .pn{font-size:.7rem;font-weight:var(--fw-semi);color:var(--grey)}
+.l-im-domains .ringstage{position:relative;flex:1;min-height:0;container-type:size;margin-left:30rem}
+.l-im-domains .ring-group{position:absolute;inset:0;transform-origin:center;transition:transform .4s var(--ease)}
+/* open: the ring shrinks into the free space under the title (left column,
+   below the lead), so the detail card can take the ring's whole area */
+.l-im-domains .ringstage.open .ring-group{transform:translate(-80.5%,21.5%) scale(.5)}
+/* The arc of the domain at 12 o'clock: a 45 degree segment of the ring in Red
+   Poppy, cut by a wedge from the centre (tan 22.5deg = .4142). A clip-path
+   rather than a conic mask, which the PDF drew as the whole circle. */
+.l-im-domains .ring-group::after{content:"";position:absolute;--D:min(calc(100cqh - 128px - min(96px, 16cqh)), 60cqw);
+  width:var(--D);height:var(--D);left:calc(50% - var(--D) / 2);top:calc(50% - var(--D) / 2);border-radius:50%;
+  border:3px solid var(--poppy);box-sizing:border-box;clip-path:polygon(50% 50%,29.29% 0,70.71% 0)}
+/* the ring itself: same radius nav.js uses, R = min((H - 128 - Nd) / 2, 0.3 W) */
+.l-im-domains .ring-group::before{content:"";position:absolute;--D:min(calc(100cqh - 128px - min(96px, 16cqh)), 60cqw);
+  width:var(--D);height:var(--D);left:calc(50% - var(--D) / 2);top:calc(50% - var(--D) / 2);border-radius:50%;
+  border:1.5px solid var(--line);box-sizing:border-box}
+.l-im-domains .ring-spokes{display:none}
+.l-im-domains .ring-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;z-index:2;
+  border:none;background:none;cursor:pointer;padding:0}
+.l-im-domains .ring-center img{display:none}
+/* the centre: a quiet line, never the brandmark alone (brand p11) */
+.l-im-domains .ring-center{display:flex;flex-direction:column;align-items:center;justify-content:center;width:15rem!important;height:15rem!important;
+  background:var(--lgrey)}
+.l-im-domains .ring-center::before{content:"AI";font-size:2.3rem;line-height:1.1;font-weight:var(--fw-light);color:var(--ink);letter-spacing:var(--ls-tight)}
+.l-im-domains .ring-center::after{content:"at the core";margin-top:.4rem;font-size:.95rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);
+  text-transform:uppercase;color:var(--grey)}
+/* brand spelling, without touching the shared data/domains.yaml */
+.l-im-domains .rlabel[data-dom="security"] .rn,.l-im-domains .dp-card[data-card="security"] .dp-title{font-size:0}
+.l-im-domains .rlabel[data-dom="security"] .rn::after{content:"Cybersecurity";font-size:1.05rem}
+.l-im-domains .dp-card[data-card="security"] .dp-title::after{content:"Cybersecurity";font-size:2.1rem}
+
+.l-im-domains .rnode{position:absolute;transform:translate(-50%,-50%);width:4.2rem!important;height:4.2rem!important;border-radius:50%;
+  background:#fff;color:var(--ink);border:1.5px solid #D6D5D5;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:3;padding:0;transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s,opacity .3s}
+.l-im-domains .rnode svg{width:42%;height:42%;stroke-width:1.6}
+.l-im-domains .rnode:hover{border-color:var(--poppy);color:var(--poppy)}
+.l-im-domains .rnode[data-dom="data"]{width:5.4rem!important;height:5.4rem!important;background:var(--poppy);border-color:var(--poppy);color:#fff}
+.l-im-domains .rnode.sel{background:var(--poppy);border-color:var(--poppy);color:#fff}
+.l-im-domains .rlabel{position:absolute;z-index:2;pointer-events:none;transition:opacity .3s;width:10rem}
+.l-im-domains .rlabel .rn{font-size:1.05rem;font-weight:var(--fw-reg);color:var(--ink);line-height:1.2}
+.l-im-domains .rlabel[data-dom="data"] .rn{font-weight:var(--fw-semi);color:var(--poppy);font-size:1.2rem}
+.l-im-domains .rlabel .rk{display:none}
+.l-im-domains .rlabel.lr{text-align:left}
+.l-im-domains .rlabel.rr{text-align:right}
+.l-im-domains .rlabel.rc{text-align:center}
+.l-im-domains .ring-group.hot .rnode:not(.hov),.l-im-domains .ring-group.hot .rlabel:not(.hov){opacity:.4}
+.l-im-domains .ringstage.open .rnode:not(.sel),.l-im-domains .ringstage.open .rlabel:not(.sell){opacity:.25}
+.l-im-domains .connector{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4}
+.l-im-domains .connector line{stroke:var(--poppy);stroke-width:1.5;opacity:0;transition:opacity .3s}
+.l-im-domains .ringstage.open .connector line{opacity:1}
+
+/* detail card, opened by a click on a node */
+.l-im-domains .detail-panel{position:absolute;right:0;top:0;bottom:0;width:100%;display:flex;flex-direction:column;justify-content:center;
+  z-index:6;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .3s,transform .34s var(--ease),visibility .3s}
+.l-im-domains .ringstage.open .detail-panel{opacity:1;visibility:visible;transform:none}
+.l-im-domains .dp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 50px rgba(60,60,58,.10);
+  overflow:hidden;max-height:100%;display:flex;flex-direction:column}
+.l-im-domains .dp-card[hidden]{display:none}
+.l-im-domains .dp-top{display:flex;align-items:center;gap:1.1rem;padding:1.8rem 2.2rem;border-bottom:1px solid var(--line);position:relative;flex:none}
+.l-im-domains .dp-i{width:3.2rem;height:3.2rem;border-radius:50%;border:1.5px solid var(--poppy);color:var(--poppy);display:flex;
+  align-items:center;justify-content:center;flex:none}
+.l-im-domains .dp-i svg{width:1.5rem;height:1.5rem;stroke-width:1.6}
+.l-im-domains .dp-tag{font-size:.8rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--poppy)}
+.l-im-domains .dp-title{font-size:2.1rem;font-weight:var(--fw-med);color:var(--ink);line-height:1.1}
+.l-im-domains .dp-close{position:absolute;top:1rem;right:1rem;width:1.8rem;height:1.8rem;border:none;border-radius:50%;
+  background:var(--lgrey);color:var(--ink);font-size:1.1rem;line-height:1;cursor:pointer}
+.l-im-domains .dp-body{padding:1.8rem 2.2rem;overflow-y:auto}
+.l-im-domains .dp-lead{font-size:1.25rem;color:var(--ink);line-height:1.45;margin-bottom:1.4rem}
+.l-im-domains .dp-sec{font-size:.8rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey);margin-bottom:.6rem}
+.l-im-domains .dp-sec:not(:first-child){margin-top:1.8rem}
+.l-im-domains .dp-caps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.7rem 2.4rem}
+.l-im-domains .dp-list{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.l-im-domains .dp-caps li,.l-im-domains .dp-list li{position:relative;padding-left:1.1rem;font-size:1.1rem;line-height:1.4;color:var(--ink)}
+.l-im-domains .dp-caps li::before,.l-im-domains .dp-list li::before{content:"";position:absolute;left:0;top:.5em;width:.35rem;height:.35rem;
+  border-radius:50%;background:var(--poppy)}
+.l-im-domains .dp-why,.l-im-domains .dp-out{font-size:1.25rem;line-height:1.5;color:var(--ink)}
+.l-im-domains .dp-why b,.l-im-domains .dp-out b{font-weight:var(--fw-semi)}
+
+body.print-mode .l-im-domains .rnode,body.print-mode .l-im-domains .ring-center{transform:translate(-50%,-50%)!important}
+
+/* A deck can put Cloud & Infrastructure at the core instead of Data & AI
+   (.core-cloud on the section, with the cloud node first in the markup so
+   the engine places it at 12 o'clock). The hub keeps AI at the core. */
+.l-im-domains.core-cloud .rnode[data-dom="data"]{width:4.2rem!important;height:4.2rem!important;background:#fff;border-color:#D6D5D5;color:var(--ink)}
+.l-im-domains.core-cloud .rlabel[data-dom="data"] .rn{font-size:1.05rem;font-weight:var(--fw-reg);color:var(--ink)}
+.l-im-domains.core-cloud .rnode[data-dom="cloud"]{width:5.4rem!important;height:5.4rem!important;background:var(--poppy);border-color:var(--poppy);color:#fff}
+.l-im-domains.core-cloud .rlabel[data-dom="cloud"] .rn{font-size:1.2rem;font-weight:var(--fw-semi);color:var(--poppy)}
+.l-im-domains.core-cloud .rnode.sel{background:var(--poppy);border-color:var(--poppy);color:#fff}
+
+/* Offers tagged with the Red Hat product they run on: a quiet outline tag,
+   marked with a Red Hat red dot that the section label explains. */
+.l-im-domains .rh-caps li{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem}
+.l-im-domains .rh-t,.l-im-domains .rh-key{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:var(--fw-semi);
+  line-height:1;color:var(--ink);letter-spacing:0;text-transform:none}
+.l-im-domains .rh-t{padding:.3rem .55rem;border:1px solid var(--line);border-radius:var(--radius-s)}
+.l-im-domains .rh-t::before,.l-im-domains .rh-key::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#EE0000;flex:none}
+.l-im-domains .rh-key{margin-left:1.2rem;color:var(--grey);font-weight:var(--fw-med)}

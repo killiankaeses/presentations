@@ -1,0 +1,11 @@
+/* Three principles: three tall hairline columns, each with its number,
+   its 3D icon, its name and what it means; the promise is the one line
+   the slide ends on. */
+.l-it-principles .im-head .im-lead{margin-top:1rem}
+.l-it-principles .pr-row{position:absolute;left:6rem;right:6rem;top:18.6rem;height:22.4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.l-it-principles .pr-c{display:flex;flex-direction:column;gap:.9rem;padding:2rem 2.1rem 1.8rem;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.l-it-principles .pr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.l-it-principles .pr-c b{font-size:1.6rem;line-height:1.15;font-weight:var(--fw-med);letter-spacing:var(--ls-tight);color:var(--ink)}
+.l-it-principles .pr-c p{font-size:1.2rem;line-height:1.5;font-weight:var(--fw-light);color:var(--ink)}
+.l-it-principles .pr-foot{position:absolute;left:6rem;right:6rem;top:43.6rem}
+.l-it-principles .pr-foot .c-stmt{font-size:1.8rem}

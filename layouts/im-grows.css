@@ -1,0 +1,40 @@
+/* Moment 3, one story: when the client hires, we take the new people along.
+   The path of a new colleague in three steps, then one quiet strip of
+   what comes with every consultant (3D icons). The illustration is cropped so no half figure
+   stands at the fade edge. */
+/* Window from the newcomers at the door to the end of the desk (image x
+   11.5% to 67.5%), so the platform and its figures stay outside the frame. */
+.l-im-grows .gr-img{position:absolute;left:0;width:47vw;top:0;bottom:0;clip-path:inset(0);
+  -webkit-mask-image:linear-gradient(90deg,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,#000 93%,transparent 100%)}
+.l-im-grows .gr-img img{position:absolute;max-width:none;width:calc(47vw * 1.786);height:auto;left:calc(47vw * -.2052);
+  top:calc(50% - 47vw * 1.786 * 1228 / 2200 / 2);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.l-im-grows .gr-copy{position:absolute;left:50rem;right:6rem;top:5.6rem;bottom:4rem;display:flex;flex-direction:column;justify-content:flex-start}
+.l-im-grows .im-title{font-size:3rem}
+.l-im-grows .im-lead{margin-top:.8rem;max-width:42ch}
+/* the path of one new colleague: a short horizontal timeline in three steps */
+.l-im-grows .gr-path{margin-top:2rem}
+.l-im-grows .gr-path ol{list-style:none;margin-top:1rem;display:grid;grid-template-columns:repeat(3,1fr);column-gap:1.6rem;position:relative}
+.l-im-grows .gr-path ol::before{content:"";position:absolute;left:.55rem;right:0;top:.55rem;height:2px;background:var(--poppy-l)}
+.l-im-grows .gr-path li{position:relative;display:flex;flex-direction:column;gap:.35rem}
+.l-im-grows .gr-dot{width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;border:2px solid var(--poppy);margin-bottom:.6rem;position:relative}
+.l-im-grows .gr-path li:last-child .gr-dot{background:var(--poppy)}
+.l-im-grows .gr-path b{font-size:1.2rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-grows .gr-t{font-size:.92rem;line-height:1.4;color:var(--ink)}
+.l-im-grows .gr-plus{margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+.l-im-grows .gr-plus ul{list-style:none;margin-top:.9rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.l-im-grows .gr-plus li{display:flex;flex-direction:column;gap:.55rem;font-size:.88rem;line-height:1.35;color:var(--ink)}
+.l-im-grows .gr-ic:has(img){border:none;width:3.6rem;height:3.6rem;box-shadow:0 3px 10px rgba(60,60,58,.10)}
+.l-im-grows .gr-ic img{width:100%;height:100%;border-radius:50%}
+.l-im-grows .gr-ic{width:2.4rem;height:2.4rem;border-radius:50%;border:1.5px solid var(--poppy);color:var(--poppy);display:flex;align-items:center;justify-content:center}
+.l-im-grows .gr-ic svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* the PDF: white overlays instead of the masks (see the print notes in base.css).
+   The picture's own top and bottom fades are drawn where the picture sits:
+   centred, --h high. */
+body.print-mode .l-im-grows .gr-img,body.print-mode .l-im-grows .gr-img img{-webkit-mask-image:none;mask-image:none}
+body.print-mode .l-im-grows .gr-img::after{content:"";position:absolute;inset:-2px;z-index:1;--h:calc(47vw * 1.786 * 1228 / 2200);
+  background:linear-gradient(90deg,rgba(255,255,255,0) 93%,#fff 100%),
+    linear-gradient(180deg,#fff 0,#fff calc(50% - var(--h) / 2),rgba(255,255,255,0) calc(50% - var(--h) * .34),
+      rgba(255,255,255,0) calc(50% + var(--h) * .34),#fff calc(50% + var(--h) / 2),#fff 100%)}

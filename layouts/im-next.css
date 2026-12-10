@@ -1,0 +1,47 @@
+/* Next step: one light step, a technical session. The whole block sits
+   centred between the title and the footer. Left: what it is, who comes
+   (real photos of Jasper and Kristof) and four quiet facts. Right: nine
+   example topics as tiles with line icons in outline circles. The the client
+   colour rule marks that the topic is the client's choice. */
+.l-im-next .nx-body{position:absolute;left:6rem;right:6rem;top:12.7rem;bottom:4.5rem;display:grid;grid-template-columns:29rem 1fr;
+  column-gap:3.2rem;align-items:center}
+.l-im-next .nx-d{font-size:1.35rem;line-height:1.45;font-weight:var(--fw-light);color:var(--ink)}
+.l-im-next .nx-d b{font-weight:var(--fw-med)}
+.l-im-next .nx-people{margin-top:2rem;display:flex;flex-direction:column;gap:1.1rem}
+.l-im-next .nx-p{display:flex;align-items:center;gap:1rem}
+.l-im-next .nx-p img{width:4.4rem;height:4.4rem;border-radius:50%;object-fit:cover}
+.l-im-next .nx-p b{display:block;font-size:1.1rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-next .nx-p span{font-size:.9rem;color:var(--grey)}
+/* portraits as rounded squares: the brand wants no portraits in circles (the first client deck keeps its circles) */
+.l-im-next .nx-people.sq img{border-radius:.6rem}
+/* a cut-out portrait (white background) sits on a Light Grey tile, so it reads as a photo beside one with a background */
+.l-im-next .nx-cut{flex:none;display:block;border-radius:.6rem;background:var(--lgrey);overflow:hidden}
+.l-im-next .nx-cut img{display:block;mix-blend-mode:multiply}
+.l-im-next .nx-facts{list-style:none;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem}
+.l-im-next .nx-facts li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-next .nx-fi{flex:none;color:var(--poppy);display:flex}
+.l-im-next .nx-fi svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.l-im-next .nx-right{padding-left:1.4rem;border-left:.22rem solid var(--cli)}
+.l-im-next .nx-tl{font-size:.75rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey);margin-bottom:1rem}
+.l-im-next .nx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.l-im-next .nx-tile{display:flex;align-items:center;gap:1rem;min-height:6.6rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--radius);background:#fff;
+  font-size:1rem;line-height:1.3;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-next .nx-ic{flex:none;width:2.9rem;height:2.9rem;border-radius:50%;border:1.5px solid var(--poppy);color:var(--poppy);display:flex;align-items:center;justify-content:center}
+.l-im-next .nx-ic svg{width:1.45rem;height:1.45rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* topic tiles: 3D icons in the same family as the moment and knowledge icons; the fact strip keeps its small line icons */
+.l-im-next .nx-3d{flex:none;width:4rem;height:4rem;border-radius:50%;box-shadow:0 4px 12px rgba(60,60,58,.10)}
+.l-im-next .nx-3d img{width:100%;height:100%;border-radius:50%;display:block}
+
+/* the base deck's next step (base/next-step): a wider left column, each person on three lines (name; role and
+   entity; email and phone, from people.json); three or four people get smaller photos; no photo shows the
+   initials on a Light Grey tile */
+.l-im-next .nx-body.wide{grid-template-columns:36rem 1fr;column-gap:2.6rem}
+.l-im-next .nx-p .nx-c{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .5rem;margin-top:.2rem;font-size:.85rem;line-height:1.3;color:var(--ink)}
+.l-im-next .nx-p .nx-c i{font-style:normal;color:var(--grey-l)}
+.l-im-next .nx-p .nx-c a{color:inherit;text-decoration:none}
+.l-im-next .nx-body.wide .nx-p > div > span:not(.nx-c){display:block;margin-top:.1rem;line-height:1.3}
+.l-im-next .nx-people.many{margin-top:1.4rem;gap:.9rem}
+.l-im-next .nx-people.many .nx-p img,.l-im-next .nx-people.many .nx-ini{width:3.8rem;height:3.8rem}
+.l-im-next .nx-ini{flex:none;width:4.4rem;height:4.4rem;border-radius:.6rem;background:var(--lgrey);display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;font-weight:var(--fw-light);color:var(--grey)}

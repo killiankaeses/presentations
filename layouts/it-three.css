@@ -1,0 +1,18 @@
+/* Three columns, each with a name and a state; one column can be the hot
+   one, on a Poppy Lighter field. The slide ends on one statement. Used for
+   the decision gap (Detect, Decide, Act) and for the buying signals. */
+.l-it-three .im-head .im-lead{margin-top:1rem;max-width:66ch}
+.l-it-three .t3-row{position:absolute;left:6rem;right:6rem;top:18.4rem;height:18.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.l-it-three .t3-c{display:flex;flex-direction:column;gap:1rem;padding:1.9rem 2rem;border:1px solid var(--line);border-radius:var(--radius-lg)}
+.l-it-three .t3-c.hot{background:var(--poppy-ll);border-color:var(--poppy-ll)}
+.l-it-three .t3-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.l-it-three .t3-k{font-size:2rem;line-height:1.1;font-weight:var(--fw-light);letter-spacing:var(--ls-tight);color:var(--ink)}
+.l-it-three .t3-c.hot .t3-k{font-weight:var(--fw-med);color:var(--poppy)}
+.l-it-three .t3-st{flex:none;padding:.3rem .75rem;border-radius:999px;background:var(--lgrey);font-size:.68rem;font-weight:var(--fw-semi);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.l-it-three .t3-c.hot .t3-st{background:var(--poppy);color:#fff}
+.l-it-three .t3-c p{font-size:1.15rem;line-height:1.5;font-weight:var(--fw-light);color:var(--ink)}
+.l-it-three .t3-c p b{font-weight:var(--fw-med)}
+.l-it-three .t3-c .c-said li{font-size:1.15rem}
+.l-it-three .t3-foot{position:absolute;left:6rem;right:6rem;top:40.2rem}
+.l-it-three .t3-foot .c-stmt{font-size:1.55rem}

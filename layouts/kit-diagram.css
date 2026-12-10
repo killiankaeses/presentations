@@ -1,0 +1,10 @@
+/* Kit · diagram (taste layer, 7 December 2026). The head, then the words on the left and a
+   diagram (theme/vendor/diagram.js, drawn by theme/taste.js) on the right, on a flat Light Grey
+   panel: no gradient, no shadow. The diagram lays out at the deck's scale (taste.js sets its zoom). */
+.l-kit-diagram .kd-row{flex-direction:row;gap:4rem}
+.l-kit-diagram .kd-copy{flex:none;width:30rem;display:flex;flex-direction:column;gap:1.5rem}
+.l-kit-diagram .kd-copy>p{font-size:1.35rem;line-height:1.5;font-weight:var(--fw-light);color:var(--ink)}
+.l-kit-diagram .kd-copy .c-dots{gap:.8rem}
+.l-kit-diagram .kd-copy .c-dots li{font-size:1.22rem;line-height:1.45;font-weight:var(--fw-light)}
+.l-kit-diagram .kd-copy .c-dots li b{font-weight:var(--fw-med)}
+.l-kit-diagram .kd-box{flex:1;min-width:0;border-radius:var(--radius-lg);background:var(--panel);overflow:hidden}

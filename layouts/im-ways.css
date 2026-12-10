@@ -1,0 +1,38 @@
+/* Three ways to work together: the one triptych shown as three crops of the
+   same image (left, centre, right third), each in its own column, so caption
+   and share bar sit exactly under their scene and the generated image never
+   has to match the CSS gutters. One share bar per scene, labelled once.
+   Under it the four engagement forms, names only. */
+.l-im-ways .im-head{display:grid;grid-template-columns:auto 1fr;column-gap:4rem;align-items:end}
+.l-im-ways .im-head .im-phase{grid-column:1 / -1}
+.l-im-ways .im-head .im-lead{margin:0 0 .45rem;justify-self:end;text-align:right}
+.l-im-ways .wy-key{grid-column:2;justify-self:end;display:flex;gap:1.4rem;margin-top:.3rem;font-size:.7rem;font-weight:var(--fw-semi);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--ink)}
+.l-im-ways .wy-key span{display:inline-flex;align-items:center;gap:.45rem}
+.l-im-ways .wy-key i{width:1.4rem;height:.32rem;border-radius:.16rem}
+.l-im-ways .wy-key i.d{background:var(--poppy)}.l-im-ways .wy-key i.c{background:var(--cli)}
+.l-im-ways .wy-scenes{position:absolute;left:6rem;right:6rem;top:14.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.l-im-ways .wy-pane{height:20rem;clip-path:inset(0 round var(--radius));background:var(--lgrey)}
+.l-im-ways .wy-pane img{height:100%;width:300%;max-width:none;object-fit:cover}
+.l-im-ways .wy-pane.p2 img{margin-left:-100%}
+.l-im-ways .wy-pane.p3 img{margin-left:-200%}
+.l-im-ways .wy-k{margin-top:1.2rem;font-size:.8rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--poppy)}
+.l-im-ways .wy-cap{margin-top:.3rem;font-size:1.45rem;font-weight:var(--fw-med);color:var(--ink);line-height:1.15}
+.l-im-ways .wy-bar{display:flex;gap:4px;margin-top:.8rem;height:.32rem}
+.l-im-ways .wy-bar i{display:block;height:100%;border-radius:.16rem}
+.l-im-ways .wy-bar .d{width:var(--dev);background:var(--poppy)}
+.l-im-ways .wy-bar .c{flex:1;background:var(--cli)}
+.l-im-ways .wy-bl{display:flex;justify-content:space-between;margin-top:.45rem;font-size:.7rem;font-weight:var(--fw-semi);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.l-im-ways .wy-forms{position:absolute;left:6rem;right:6rem;top:43.6rem;display:grid;grid-template-columns:11rem 1fr;align-items:start;gap:2rem;
+  padding-top:1.1rem;border-top:1px solid var(--line)}
+.l-im-ways .wy-forms .im-label{padding-top:.15rem;line-height:1.35}
+.l-im-ways .wy-fl{display:grid;grid-template-columns:repeat(4,1fr)}
+.l-im-ways .wy-f{display:flex;flex-direction:column;gap:.25rem;padding-right:1.4rem}
+.l-im-ways .wy-f+.wy-f{padding-left:1.4rem;border-left:1px solid var(--line)}
+.l-im-ways .wy-f b{font-size:1rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-ways .wy-f span{font-size:.85rem;line-height:1.35;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-im-ways .wy-bar .d{animation:wy-fill .8s var(--ease-in) both;animation-delay:calc(var(--d,0s) + .5s)}
+}
+@keyframes wy-fill{from{width:50%}}

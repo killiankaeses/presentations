@@ -1,0 +1,79 @@
+/* Who we are: the original EMEA slide, in the 2026 style. Three points and
+   the numbers on the left, the map of Europe with lines from the Benelux in
+   the middle, the hyperscaler and platform partners in a column on the right.
+   No glow or big circle on the map (brand p36): only lines and small dots. */
+.l-im-who .wa-wrap{position:absolute;left:6rem;right:6rem;top:21rem;bottom:4.4rem;display:grid;
+  grid-template-columns:1.02fr 1fr auto;gap:2.4rem;align-items:center}
+.l-im-who .wa-copy{display:flex;flex-direction:column;min-width:0}
+.l-im-who .ti-points{display:flex;flex-direction:column;gap:1.6rem}
+.l-im-who .ti-pt{display:flex;align-items:center;gap:1.1rem}
+.l-im-who .ti-pi{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;border:1.5px solid var(--poppy);color:var(--poppy);
+  display:flex;align-items:center;justify-content:center}
+.l-im-who .ti-pi svg{width:1.2rem;height:1.2rem;stroke-width:1.6}
+.l-im-who .ti-t{font-size:1.15rem;line-height:1.4;font-weight:var(--fw-light);color:var(--ink)}
+.l-im-who .ti-t b{font-weight:var(--fw-med)}
+.l-im-who .wa-foot{display:flex;align-items:stretch;gap:1.6rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.l-im-who .wa-presence{display:flex;align-items:center;gap:.9rem;flex:1;min-width:0}
+.l-im-who .wa-pl{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);
+  display:flex;align-items:center;justify-content:center}
+.l-im-who .wa-pl svg{width:1.2rem;height:1.2rem;stroke-width:1.6}
+.l-im-who .wa-pt{display:flex;flex-direction:column}
+.l-im-who .wa-pt b{font-size:.95rem;font-weight:var(--fw-semi);color:var(--ink)}
+.l-im-who .wa-pt span{font-size:.8rem;color:var(--grey)}
+.l-im-who .wa-badge,.l-im-who .wa-emea{flex:none;display:flex;flex-direction:column;justify-content:center;padding-left:1.6rem;border-left:1px solid var(--line)}
+.l-im-who .wa-num,.l-im-who .wa-emea b{font-size:2.6rem;font-weight:var(--fw-light);line-height:1;color:var(--poppy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.l-im-who .wa-sub,.l-im-who .wa-emea span{margin-top:.4rem;font-size:.8rem;line-height:1.3;color:var(--ink)}
+
+.l-im-who .wa-media{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;height:100%}
+.l-im-who .wa-map{flex:1;min-height:0;width:100%;height:100%;overflow:visible}
+.l-im-who .wa-wrap{grid-template-rows:100%}
+.l-im-who .im-head{right:auto;width:60rem}
+.l-im-who .emea-land{fill:#EFEEEE;stroke:#fff;stroke-width:1}
+.l-im-who .emea-link{stroke:var(--poppy);stroke-width:2.2;fill:none;stroke-opacity:.6;stroke-linecap:round}
+.l-im-who .emea-node{fill:var(--poppy)}
+.l-im-who .emea-bene{fill:var(--poppy);stroke:#fff;stroke-width:1.2}
+.l-im-who .emea-lead{stroke:var(--ink);stroke-width:1.6;fill:none}
+.l-im-who .emea-pin{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.l-im-who .emea-blab{font-size:22px;font-weight:var(--fw-semi);fill:var(--ink);letter-spacing:.05em}
+.l-im-who .wa-near{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:.8rem;font-weight:var(--fw-med);color:var(--ink)}
+.l-im-who .wa-near svg{width:1rem;height:1rem;flex:none;color:var(--poppy)}
+
+.l-im-who .wa-hyper{display:flex;flex-direction:column;gap:.8rem;align-self:center}
+.l-im-who .hchip{display:flex;align-items:center;gap:.8rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:.75rem 1.2rem;min-width:11.6rem}
+.l-im-who .hchip svg{height:1.55rem;width:auto;display:block;flex:none}
+.l-im-who .hchip img{height:.9rem;width:auto;display:block;flex:none}
+.l-im-who .hchip img.snow{height:1.05rem}
+.l-im-who .hchip img.mark{height:1.5rem}
+.l-im-who .hname{font-size:1.1rem;font-weight:var(--fw-semi);color:var(--ink)}
+
+@media (prefers-reduced-motion:no-preference){
+  .slide.active.l-im-who .emea-link{stroke-dasharray:1;stroke-dashoffset:1;animation:wa-draw 1s var(--ease-draw) forwards}
+  .slide.active.l-im-who .emea-node{animation:im-fade .4s ease both}
+}
+@keyframes wa-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.l-im-who .im-head .im-lead{margin-top:1rem;max-width:33rem}
+
+/* Round 5 correction: the EMEA slide stays exactly as it was,
+   so it keeps the earlier head position. */
+.l-im-who .im-head{top:7.4rem}
+
+/* Many partners: two columns of chips, the featured partner across both
+   with its partner status under the name. */
+.l-im-who .wa-wrap:has(.wa-hyper.many){grid-template-columns:1.25fr .75fr auto}
+.l-im-who .wa-hyper.many{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;width:23rem}
+.l-im-who .wa-hyper.many .hchip{min-width:0;padding:.65rem .9rem;gap:.65rem}
+.l-im-who .wa-hyper.many .hname{font-size:.95rem}
+.l-im-who .wa-hyper.many .hchip svg{height:1.4rem}
+.l-im-who .wa-hyper.many .hchip img.mark{height:1.35rem}
+.l-im-who .wa-hyper.many .hchip.feat{grid-column:1 / -1;padding:.9rem 1.1rem;border-color:var(--poppy);gap:.9rem}
+.l-im-who .wa-hyper.many .hchip.feat img.mark{height:2.2rem}
+.l-im-who .wa-hyper.many .hchip.feat .hname{font-size:1.2rem;display:flex;flex-direction:column;gap:.15rem}
+.l-im-who .wa-hyper.many .hchip.feat small{font-size:.75rem;font-weight:var(--fw-med);color:var(--grey)}
+
+/* Variant sf-who (a client deck): the partners already used with us at the client carry a
+   client-colour border and dot, named by the key under the grid (the word, not the colour alone). */
+.l-im-who.sf-who .hchip.used{position:relative;border-color:var(--cli-line);background:var(--cli-soft)}
+.l-im-who.sf-who .hchip.used::after{content:"";position:absolute;top:.4rem;right:.4rem;width:.42rem;height:.42rem;border-radius:50%;background:var(--cli)}
+.l-im-who.sf-who .sf-key{grid-column:1 / -1;display:flex;align-items:center;gap:.5rem;margin-top:.3rem;font-size:.75rem;font-weight:var(--fw-med);color:var(--cli-text)}
+.l-im-who.sf-who .sf-key i{display:block;width:.42rem;height:.42rem;border-radius:50%;background:var(--cli)}

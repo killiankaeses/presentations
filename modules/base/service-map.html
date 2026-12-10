@@ -1,0 +1,52 @@
+<!-- Base client deck. The service map staircase, kept as in the Red Hat NL deck (clients/red-hat-nl/service-map); → lights a stage. Only the notes speak to a customer. -->
+<section class="slide" data-name="Service map" data-layout="im-map" data-min="3" data-says="Five stages, from the first assessment to a platform that scales, each one built on Red Hat. Customers can start at any of them.">
+<div class="im-head">
+  <div class="im-eyebrow rise" style="--d:0s">How we deliver</div>
+  <h1 class="im-title rise" style="--d:.08s">Our Service <span class="gr">Map</span></h1>
+  <div class="sm-lead rise" style="--d:.16s">
+    <p class="im-lead sm-l0">Five stages, from the first assessment to a platform that scales. You can start at any of them.</p>
+    <p class="im-lead sm-l" data-st="1">We start from where you are: the IT landscape assessed and aligned with business goals, for a clear hybrid cloud roadmap.</p>
+    <p class="im-lead sm-l" data-st="2">A resilient, scalable foundation on Red Hat&rsquo;s open platforms: platforms, automation and governance across environments.</p>
+    <p class="im-lead sm-l" data-st="3">With the foundation in place, operational excellence: automation, observability and cost control.</p>
+    <p class="im-lead sm-l" data-st="4">Applications and infrastructure modernised: legacy workloads migrated, the benefits of containers unlocked.</p>
+    <p class="im-lead sm-l" data-st="5">Your teams innovate: AI adoption, developer self-service and platform engineering, at a pace that lasts.</p>
+  </div>
+</div>
+<div class="sm-stage">
+  <div class="sm-col" data-st="1" style="--i:0"><div class="sm-in"><span class="c-num">1</span><b>Assess and Align</b><ul><li>IT and application landscape assessment</li><li>Hybrid cloud strategy design</li><li>Target operating model</li></ul><div class="sm-rh"><span class="rh-t">RHEL</span><span class="rh-t">OpenShift</span><span class="rh-t">Ansible</span></div></div><span class="sm-big">01</span></div>
+  <div class="sm-col" data-st="2" style="--i:1"><div class="sm-in"><span class="c-num">2</span><b>Build the Hybrid Backbone</b><ul><li>OpenShift on premise and in the cloud</li><li>Automation and compliance</li><li>Hybrid governance and security</li></ul><div class="sm-rh"><span class="rh-t">OpenShift</span><span class="rh-t">Ansible</span><span class="rh-t">ACM</span><span class="rh-t">Insights</span></div></div><span class="sm-big">02</span></div>
+  <div class="sm-col" data-st="3" style="--i:2"><div class="sm-in"><span class="c-num">3</span><b>Automate and Operate</b><ul><li>GitOps and CI/CD</li><li>Observability and unified management</li><li>FinOps and cloud service management</li></ul><div class="sm-rh"><span class="rh-t">OpenShift GitOps</span><span class="rh-t">Pipelines</span><span class="rh-t">ACM</span></div></div><span class="sm-big">03</span></div>
+  <div class="sm-col" data-st="4" style="--i:3"><div class="sm-in"><span class="c-num">4</span><b>Modernise and Migrate</b><ul><li>Application modernisation</li><li>VM migration to container platforms</li><li>Containerisation roadmap and enablement</li></ul><div class="sm-rh"><span class="rh-t">MTA</span><span class="rh-t">OpenShift Virtualization</span></div></div><span class="sm-big">04</span></div>
+  <div class="sm-col" data-st="5" style="--i:4"><div class="sm-in"><span class="c-num">5</span><b>Innovate and Scale</b><ul><li>AI/ML workloads: training, serving, notebooks</li><li>Developer experience and self-service portals</li><li>Platform engineering</li></ul><div class="sm-rh"><span class="rh-t">OpenShift AI</span><span class="rh-t">Developer Hub</span></div></div><span class="sm-big">05</span></div>
+</div>
+<span class="frag sm-step" data-fo="1"></span><span class="frag sm-step" data-fo="2"></span><span class="frag sm-step" data-fo="3"></span><span class="frag sm-step" data-fo="4"></span><span class="frag sm-step" data-fo="5"></span>
+<script>
+/* Service map: each → step (the five empty .frag markers) lights the next
+   stage and shows its line from the notes in place of the lead; a click on a
+   stage does the same, a click beside the stages or Esc goes back to all five. */
+(function(){
+  var slide = document.currentScript.closest('.slide'); if(!slide) return;
+  var stage = slide.querySelector('.sm-stage'), lead = slide.querySelector('.sm-lead');
+  var steps = [].slice.call(slide.querySelectorAll('.sm-step')), cur = 0;
+  function show(k){
+    cur = k;
+    [stage, lead].forEach(function(el){ if(k) el.dataset.cur = k; else delete el.dataset.cur; });
+    stage.querySelectorAll('.sm-col').forEach(function(c){ c.classList.toggle('on', +c.dataset.st === k); });
+  }
+  function sync(){ show(steps.filter(function(m){ return m.classList.contains('shown'); }).length); }
+  var mo = new MutationObserver(sync);
+  steps.forEach(function(m){ mo.observe(m, {attributes: true, attributeFilter: ['class']}); });
+  function pick(k){ if(window.Deck && Deck.frag) Deck.frag(k); else show(k); }
+  stage.addEventListener('click', function(e){
+    var c = e.target.closest('.sm-col');
+    e.stopPropagation();
+    pick(c && +c.dataset.st !== cur ? +c.dataset.st : 0);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && cur && slide.classList.contains('active')){ e.stopPropagation(); e.preventDefault(); pick(0); }
+  }, true);
+})();
+</script>
+
+<aside class="s-notes" hidden><p>About 3 minutes. Read it as a road, not a sequence a customer has to follow: most start in the middle, with a migration or an automation topic, and come back to the assessment later. Press → to walk the five stages, or click the one that matters; Esc shows all five again.</p><p>Red Hat is in every stage: RHEL and OpenShift in the assessment, OpenShift, Ansible, ACM and Insights in the backbone, OpenShift GitOps and Pipelines in operations, the Migration Toolkit for Applications and OpenShift Virtualization in the migration, OpenShift AI and Developer Hub when customers innovate and scale.</p><p>Ask: "Where are you on this road today, and where do you feel stuck?"</p></aside>
+</section>

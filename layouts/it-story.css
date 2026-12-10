@@ -1,0 +1,20 @@
+/* A story on a timeline: five stops on one line, the day above, what
+   happened below; the last stop in Red Poppy, and the exposure it adds up
+   to as a bar under the line. Positions are percentages of the content
+   width and tops in rem (no transforms: the print chassis strips them). */
+.l-it-story .im-head .im-lead{margin-top:1rem}
+.l-it-story .st-track{position:absolute;left:6rem;right:6rem;top:18.6rem;height:22rem}
+.l-it-story .st-line{position:absolute;left:10%;right:10%;top:3.4rem;height:2px;background:var(--line)}
+.l-it-story .st-exp{position:absolute;left:10%;right:10%;top:6.6rem;height:.4rem;border-radius:.2rem;background:var(--poppy-ll)}
+.l-it-story .st-exp-l{position:absolute;left:10%;right:10%;top:7.4rem;text-align:center;font-size:.7rem;font-weight:var(--fw-semi);
+  letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--poppy)}
+.l-it-story .st-s{position:absolute;top:0;width:15.4rem;margin-left:-7.7rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.l-it-story .st-s.s1{left:10%}.l-it-story .st-s.s2{left:30%}.l-it-story .st-s.s3{left:50%}.l-it-story .st-s.s4{left:70%}.l-it-story .st-s.s5{left:90%}
+.l-it-story .st-d{height:1.5rem;font-size:.75rem;font-weight:var(--fw-semi);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--grey)}
+.l-it-story .st-c{width:3.6rem;height:3.6rem;border-radius:50%;border:2px solid var(--poppy-l);background:#fff;color:var(--poppy);
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:var(--fw-med)}
+.l-it-story .st-s.s5 .st-c{background:var(--poppy);border-color:var(--poppy);color:#fff}
+.l-it-story .st-t{margin-top:4.6rem;font-size:1.2rem;line-height:1.2;font-weight:var(--fw-med);color:var(--ink)}
+.l-it-story .st-p{margin-top:.5rem;font-size:.9rem;line-height:1.45;color:var(--ink)}
+.l-it-story .st-foot{position:absolute;left:6rem;right:6rem;top:43.4rem}
+.l-it-story .st-foot .c-stmt{font-size:1.35rem}
